@@ -140,7 +140,7 @@ export interface AgentConfig {
   /**
    * Named places of this localization session (NEBIUS_SESSION_PLACES=on): saved with the pose
    * estimate ("remember this place as kitchen", and every target reached), usable with a live
-   * map too, since the map frame of EKF + LIO-SAM holds for the whole session.
+   * map too, since the map frame of FAST-LIO2 holds for the whole session.
    */
   sessionPlaces: boolean;
   /** Time budget of one step decision of the reasoning model (s); beyond it the fallback policy decides. */

@@ -11,13 +11,13 @@ Started here:
     the agent's camera from the Mid-360 points, for ros2_depth_distance and
     ros2_depth_corridor (the robot has no depth camera);
   - lidar_nav_cloud: /go2robot/agent/nav_cloud, the deskewed Mid-360 cloud reduced
-    to what the dua_nav2 costmaps use (obstacle band, 5 cm voxels, x y z), for Nav2
-    on a workstation over Wi-Fi; nav_cloud:=false leaves it out;
-  - lidar_slam_cloud: /go2robot/agent/slam_cloud, the same reduction of the LIO-SAM
-    local map (map frame: what the lidar saw around the robot this session), for the
+    to what the dua_nav2 costmaps use (obstacle band, 5 cm voxels, x y z), for the
+    DUA Nav2; nav_cloud:=false leaves it out;
+  - lidar_slam_cloud: /go2robot/agent/slam_cloud, the same reduction of the FAST-LIO2
+    registered scan (map frame), for the
     global costmap of dua_nav2 as a marking-only source; slam_cloud:=false leaves it out;
   - lidar_obstacle_scan: /go2robot/agent/scan_obstacles, a 360 deg LaserScan of
-    the Mid-360 points 10-70 cm above the floor, for Nav2 on a workstation
+    the Mid-360 points 10-70 cm above the floor, for Nav2
     (go2_real_nav.launch.py); obstacle_scan:=false leaves it out.
 
 The camera is the one the agent sees (NEBIUS_CAMERA_TOPIC). Its frame must be in
@@ -39,7 +39,7 @@ CAMERA_INFO_TOPIC = '/go2robot/go2_control/frontvideo/camera_info'
 LIDAR_TOPIC = '/go2robot/sensors/livox_lidar_driver/point_cloud'
 DESKEWED_TOPIC = LIDAR_TOPIC + '/deskewed'
 NAV_CLOUD_TOPIC = '/go2robot/agent/nav_cloud'
-SLAM_MAP_TOPIC = '/go2robot/slam/lio_sam/map_optimization/local_map'
+SLAM_REGISTERED_TOPIC = '/go2robot/slam/cloud_registered'  # spark_fast_lio
 SLAM_CLOUD_TOPIC = '/go2robot/agent/slam_cloud'
 DEPTH_TOPIC = '/go2robot/agent/depth'
 SCAN_TOPIC = '/go2robot/agent/scan_obstacles'
@@ -72,7 +72,7 @@ def generate_launch_description():
             description='Also publish the obstacle LaserScan for Nav2'),
         DeclareLaunchArgument(
             'slam_cloud', default_value='true',
-            description='Also publish the reduced LIO-SAM local map for the dua_nav2 global costmap'),
+            description='Also publish the reduced FAST-LIO2 registered scan for the dua_nav2 global costmap'),
         DeclareLaunchArgument(
             'nav_cloud', default_value='true',
             description='Also publish the reduced cloud for the dua_nav2 costmaps'),
@@ -161,7 +161,7 @@ def generate_launch_description():
                 'voxel': 0.1,
             }],
             remappings=[
-                ('points', SLAM_MAP_TOPIC),
+                ('points', SLAM_REGISTERED_TOPIC),
                 ('cloud', SLAM_CLOUD_TOPIC),
             ]),
     ])

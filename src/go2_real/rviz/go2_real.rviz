@@ -107,7 +107,7 @@ Visualization Manager:
         Value: false
       Enabled: false
       Keep: 50
-      Name: EKF odometry
+      Name: SLAM odometry
       Position Tolerance: 0.1
       Shape:
         Value: Arrow
@@ -125,7 +125,7 @@ Visualization Manager:
           Color Transformer: Intensity
           Decay Time: 0
           Enabled: true
-          Name: Local map
+          Name: Registered scan
           Position Transformer: XYZ
           Size (Pixels): 2
           Style: Points
@@ -134,7 +134,7 @@ Visualization Manager:
             Durability Policy: Volatile
             History Policy: Keep Last
             Reliability Policy: Reliable
-            Value: /go2robot/slam/lio_sam/map_optimization/local_map
+            Value: /go2robot/slam/cloud_registered
           Use Fixed Frame: true
           Value: true
         - Class: rviz_default_plugins/Path
@@ -146,7 +146,7 @@ Visualization Manager:
             Durability Policy: Volatile
             History Policy: Keep Last
             Reliability Policy: Reliable
-            Value: /go2robot/slam/lio_sam/map_optimization/path
+            Value: /go2robot/slam/path
           Value: true
       Enabled: false
       Name: SLAM (fixed frame map)

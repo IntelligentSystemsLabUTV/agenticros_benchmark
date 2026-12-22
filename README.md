@@ -4,7 +4,7 @@ Code of the paper *Benchmarking VLMs and LLMs as Modules of a ROS 2 Quadruped: F
 
 A Unitree Go2 receives a request such as *"go to the refrigerator"*. An LLM parses it, a VLM finds the target in the camera frames, the LiDAR gives its distance, and a deterministic controller turns each decision into Nav2 motions. The same agent runs in simulation and on the robot.
 
-This repository contains the code, items S1 and S2 of the supplementary material. The data sets, benchmark scripts, results and video (S3–S6) are provided separately.
+This repository contains the code, items S1 (ROS 2 workspace), S2 (AgenticROS extension) and S3 (simulation) of the supplementary material. The data sets (S4) and the evaluation scripts (S5) are provided separately.
 
 ## Layout
 
@@ -73,22 +73,22 @@ Models are chosen in `.env` or per run. `NEBIUS_POLICY=auto` leaves the decision
 NEBIUS_POLICY=auto NEBIUS_VISION_MODEL=google/gemma-3-27b-it ./scripts/run_nebius_agent.sh "go to the chair"
 ```
 
-To add a vision model, add its profile to `vision.ts` and rebuild with `pnpm build` in `tools/agenticros`. `NEBIUS_VISION_BASE_URL` and the related variables in `.env.example` serve the vision model from a second endpoint. The runs of Inkling-2-Small on the real robot used this option, with minimal reasoning and 1000 extra tokens.
+To add a vision model, add its profile to `vision.ts` and rebuild with `pnpm build` in `tools/agenticros`. `NEBIUS_VISION_BASE_URL` and the related variables in `.env.example` serve the vision model from a second endpoint.
 
 If a model fails or times out, the agent uses a fallback model for the next calls and logs it. To test one model alone, discard the runs in which the fallback answered.
 
 ## Real robot
 
-The robot is a Go2 with a Jetson Orin and a Livox Mid-360. Its driver and SLAM stack are not in this repository. They must provide the topics under `/go2robot/go2_control`, `/go2robot/sensors` and `/go2robot/slam`, which the simulation reproduces.
+The robot is a Go2 with a Jetson Orin and a Livox Mid-360. Its driver and its localization are not in this repository. Localization uses the ROS 2 port of FAST-LIO2 in [spark-fast-lio](https://github.com/MIT-SPARK/spark-fast-lio) (topic names checked at commit `17b36d2`). Together they must provide the topics under `/go2robot/go2_control`, `/go2robot/sensors` and `/go2robot/slam`, which the simulation reproduces.
 
 ```bash
 # Jetson (container-jetson6): depth image, obstacle scan, reduced cloud
 ros2 launch go2_real go2_real.launch.py
 
-# workstation (container-x86-cudev): Nav2 and exploration over Zenoh
-ros2 launch go2_real go2_real_nav.launch.py robot:=<jetson-ip>
+# Jetson: Nav2 and exploration
+ros2 launch go2_real go2_real_nav.launch.py
 
-# agent
+# Jetson: agent
 GO2_TARGET=real ./scripts/run_nebius_agent.sh "find the backpack"
 ```
 

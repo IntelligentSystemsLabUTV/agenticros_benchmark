@@ -54,16 +54,16 @@ export NEBIUS_DEPTH_TOPIC="${NEBIUS_DEPTH_TOPIC-/go2robot/agent/depth}"
 # prints at startup for the same camera.
 export NEBIUS_CAMERA_HFOV_DEG="${NEBIUS_CAMERA_HFOV_DEG:-94.7}"
 export NEBIUS_IMU_TOPIC="${NEBIUS_IMU_TOPIC-/go2robot/go2_control/imu}"
-# Estimated pose of the robot in the map frame (EKF + LIO-SAM; in simulation the
+# Estimated pose of the robot in the map frame (FAST-LIO2; in simulation the
 # stand-in of go2_sim.launch.py). Never the Gazebo ground truth.
 export AGENTICROS_POSE_TOPIC="${AGENTICROS_POSE_TOPIC-/go2robot/slam/ekf_global/odometry}"
 export AGENTICROS_DEBUG_POSE_TOPIC="${AGENTICROS_DEBUG_POSE_TOPIC:-}"
 # Named places of this localization session ("remember this place as kitchen", and every
-# target reached), in the map frame of EKF + LIO-SAM. That frame restarts with the
+# target reached), in the map frame of FAST-LIO2. That frame restarts with the
 # Go2Robot stack: delete the file then (the simulation clears it at start).
 export NEBIUS_SESSION_PLACES="${NEBIUS_SESSION_PLACES:-on}"
 # Every motion as a Nav2 behavior (spin, drive_on_heading, backup): closed
-# loop on the LIO-SAM pose and checked against the costmap, never a cmd_vel from the agent.
+# loop on the FAST-LIO2 pose and checked against the costmap, never a cmd_vel from the agent.
 # Without Nav2 the agent refuses to move; NEBIUS_NAV2_MOTION=off: timed ros2_move_for motions.
 export NEBIUS_NAV2_MOTION="${NEBIUS_NAV2_MOTION:-on}"
 export AGENTICROS_PLACES_PATH="${AGENTICROS_PLACES_PATH:-${workspace_dir}/logs/places_session.json}"

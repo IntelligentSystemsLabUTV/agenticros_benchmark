@@ -10,8 +10,8 @@ plus go2_real.launch.py) to everything above the simulator:
     .../point_cloud/deskewed, reduced for the Nav2 costmaps by go2_real) at the pose of the
     real one (30 deg pitch), IMU /go2robot/go2_control/imu; no depth camera;
   - localization: /go2robot/slam/ekf_global/odometry and map -> go2robot/base_link,
-    with map at the start pose on the floor (the Gazebo pose stands in for EKF +
-    LIO-SAM; the agent never reads /gz/go2robot/pose);
+    with map at the start pose on the floor (the Gazebo pose stands in for
+    FAST-LIO2; the agent never reads /gz/go2robot/pose);
   - go2_real.launch.py: depth from the lidar (/go2robot/agent/depth), the
     obstacle scan (/go2robot/agent/scan_obstacles) and the cloud of the Nav2
     costmaps (/go2robot/agent/nav_cloud);
@@ -373,7 +373,7 @@ def launch_setup(context):
     if places.exists():
         places.unlink()
         actions.append(LogInfo(msg=f'[go2_sim] removed the places of the previous session ({places})'))
-    # Stand-in for EKF + LIO-SAM: /go2robot/slam/ekf_global/odometry and
+    # Stand-in for FAST-LIO2: /go2robot/slam/ekf_global/odometry and
     # map -> go2robot/base_link, map at the start pose on the floor.
     actions.append(Node(
         package=PACKAGE,

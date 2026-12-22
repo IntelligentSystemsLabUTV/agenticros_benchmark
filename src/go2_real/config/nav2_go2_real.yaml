@@ -1,15 +1,15 @@
 # Nav2 parameters for the real Go2, without a prior map.
 #
-# Started by `go2_real_nav.launch.py` on a workstation, over zenoh to the robot.
+# Started by `go2_real_nav.launch.py` on the Jetson.
 # Same planner, controller and limits as the earlier Nav2 of the Go2 simulation, with:
-#   - no AMCL / map_server: LIO-SAM of the Go2Robot stack publishes
-#     map -> map, the EKF the odometry;
+#   - no AMCL / map_server: FAST-LIO2 of the Go2Robot stack gives the
+#     pose in the map frame and the odometry;
 #   - /go2robot/agent/scan_obstacles: the Mid-360 points 10-70 cm above the
 #     floor as a 360 deg LaserScan in go2robot/base_link (go2_real.launch.py on
 #     the Jetson), for the costmaps and the collision monitor;
 #   - a rolling global costmap (30 x 30 m) built from that scan only; with
 #     map_topic:= the launch file adds the SLAM OccupancyGrid as static layer;
-#   - wall-clock time: the clocks of the Jetson and the workstation must agree.
+#   - wall-clock time.
 # Velocity chain: controller/behaviors -> cmd_vel_nav -> velocity_smoother ->
 # cmd_vel_smoothed -> collision_monitor -> /go2robot/go2_control/cmd_vel.
 
@@ -233,7 +233,7 @@ collision_monitor:
     cmd_vel_out_topic: /go2robot/go2_control/cmd_vel
     state_topic: collision_monitor_state
     transform_tolerance: 0.5
-    # The scan arrives at ~10 Hz: stop if it goes missing over Wi-Fi.
+    # The scan arrives at ~10 Hz: stop if it goes missing.
     source_timeout: 1.0
     base_shift_correction: true
     stop_pub_timeout: 2.0

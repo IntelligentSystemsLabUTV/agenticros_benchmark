@@ -1,13 +1,14 @@
-"""Nav2 for the real Go2, on a workstation, without a prior map.
+"""Nav2 for the real Go2, on its Jetson, without a prior map.
 
-    ros2 launch go2_real go2_real_nav.launch.py robot:=<host or IP>
-    ros2 launch go2_real go2_real_nav.launch.py robot:=<IP> map_topic:=<OccupancyGrid>
+    ros2 launch go2_real go2_real_nav.launch.py
+    ros2 launch go2_real go2_real_nav.launch.py map_topic:=<OccupancyGrid>
+    ros2 launch go2_real go2_real_nav.launch.py robot:=<host or IP>   # from another machine
     ros2 launch go2_real go2_real_nav.launch.py nav2:=dua      # explore only, on the DUA Nav2
 
-The Jetson has no Nav2 (JetPack 6): this runs in the x86 container and talks to
-the robot's zenoh router as a client, like rviz.launch.py. On the Jetson, before:
-the bringup of the robot (LIO-SAM map -> map,
-EKF odometry) and go2_real.launch.py, which publishes the obstacle scan
+Runs on the Jetson through the local zenoh router; with robot:= it is a client of
+the router of the robot, like rviz.launch.py. On the Jetson, before:
+the bringup of the robot (FAST-LIO2 pose
+and odometry) and go2_real.launch.py, which publishes the obstacle scan
 /go2robot/agent/scan_obstacles from the Mid-360.
 
 Started here:
@@ -22,8 +23,8 @@ second Nav2 would fight it over the cmd_vel. map_frame must be the frame of that
 costmap.
 
 The AgenticROS agent on the Jetson finds navigate_to_pose and explore on the ROS
-graph by itself. Nodes use wall-clock time: the clocks of the Jetson and of this
-machine must agree (chrony/NTP), or TF lookups fail.
+graph by itself. Nodes use wall-clock time: from another machine the two clocks
+must agree (chrony/NTP), or TF lookups fail.
 """
 
 import os

@@ -16,8 +16,8 @@ On the real robot this role belongs to the state estimator (leg odometry +
 IMU); in simulation the ground truth stands in for it.
 
 With origin_x/y/z/yaw set to the spawn pose on the floor and odom_frame:=map, it
-stands in for the EKF of the Go2Robot stack instead: map is the start pose of
-the robot (as for LIO-SAM without a prior map) and map -> base_link is published
+stands in for FAST-LIO2 of the Go2Robot stack instead: map is the start pose of
+the robot (as for FAST-LIO2 without a prior map) and map -> base_link is published
 directly, like /go2robot/slam/ekf_global/odometry on the real robot.
 """
 

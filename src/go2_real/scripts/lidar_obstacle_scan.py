@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Obstacle LaserScan for Nav2 from the Livox Mid-360 of the real Go2.
 
-Nav2 runs on a workstation over Wi-Fi: streaming the whole point cloud (~200k
-points/s) there is too heavy, so this node runs on the Jetson and sends a 360 deg
-LaserScan instead. It keeps the last `window` seconds of points in the odom frame
+The whole point cloud (~200k points/s) is too heavy for the costmaps, so this node
+sends a 360 deg LaserScan instead. It keeps the last `window` seconds of points in the odom frame
 (the robot moves while Nav2 drives), drops the robot's own body, keeps the points
 between min_height and max_height above the floor and publishes, per direction,
 the nearest one in the body frame.
