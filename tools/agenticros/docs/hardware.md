@@ -295,7 +295,7 @@ Hardware is done when `/cmd_vel` turns wheels, `/odom` exists, and a camera topi
 3. **[CLI reference](cli.md)** and **[packages/agenticros-cli/README.md](../packages/agenticros-cli/README.md)** — motors, RealSense, cloud login.
 4. **OpenClaw on the robot (Mode A)** or laptop (Mode B) — plugin tools, teleop, chat. LAN dashboard notes: [OpenClaw plugin routes](openclaw-releases-and-plugin-routes.md).
 5. **[Local VLM / Ollama](local-vlm.md)** — no cloud API key.
-6. Other agents, same robot: [MCP setup](mcp-setup.md), [Codex](codex-setup.md), [Hermes](hermes-setup.md), [NemoClaw on Jetson](nemoclaw.md).
+6. Other agents, same robot: Codex, Hermes and Claude over MCP (`agenticros mcp setup`, see the [CLI reference](cli.md)).
 
 Try: *“drive forward slowly”*, *“what do you see?”*, `/estop`.
 

@@ -8,9 +8,6 @@ AgenticROS connects AI agent platforms to ROS2 robots through a shared core, tra
 - [Architecture](architecture.md) - system layers, deployment modes, transport abstraction, and data flow.
 - [Robot setup](robot-setup.md) - robot-side ROS 2, launch steps, OpenClaw plugin setup, and quick checks.
 - [Local VLM / Ollama](local-vlm.md) - run OpenClaw or Hermes with local vision models (no cloud API keys).
-- [MCP client setup](mcp-setup.md) - unified `agenticros mcp setup` for Codex, Hermes, and Claude.
-- [Codex CLI setup](codex-setup.md) - register the AgenticROS MCP server for OpenAI Codex (`agenticros codex setup`).
-- [Hermes Agent setup](hermes-setup.md) - register the AgenticROS MCP server for Hermes (`agenticros hermes setup`).
 - [CLI reference](cli.md) - `agenticros` commands (including `mcp setup` / `mcp doctor`, `codex`, `hermes`, `claude`), state locations, environment variables, and troubleshooting.
 - [Simulation](simulation.md) - local simulation workflow, available simulated tools, sensor formats, and CI notes.
 
@@ -26,7 +23,6 @@ AgenticROS connects AI agent platforms to ROS2 robots through a shared core, tra
 ## Transports and deployments
 
 - [Zenoh setup](zenoh-agenticros.md) - Mode D setup with `npx zenoh-fleet`, `zenohd`, remote API, bridge configuration, teleop, and troubleshooting.
-- [NVIDIA NemoClaw](nemoclaw.md) - installing NemoClaw, adding ROS2, RealSense, and AgenticROS, plus daily operating commands.
 - [OpenClaw releases and plugin routes](openclaw-releases-and-plugin-routes.md) - route behavior, release notes, auth logs, plugin loading issues, and [LAN web chat from a laptop browser](openclaw-releases-and-plugin-routes.md#open-openclaw-web-chat-from-another-machine-on-the-lan).
 
 ## Troubleshooting
@@ -37,10 +33,7 @@ AgenticROS connects AI agent platforms to ROS2 robots through a shared core, tra
 
 ## Planning and strategy
 
-- [Roadmap](roadmap.md) - open-source and paid-services roadmaps for advanced physical AI (near / mid / long term).
 - [Strategy: AI Agents + ROS](strategy-ai-agents-plus-ros.md) - product direction, phases, marketplace plans, spatial memory, and cross-agent collaboration.
-- [Blog: Contract layer](blog/phase-1-complete.md) - capabilities, missions, fleet heartbeats, pause/resume, external Nav2 skills.
-- [Blog: Seed catalog & skillRefs](blog/seed-catalog-and-skillrefs.md) - external seed skills, marketplace auto-fetch, discoverable capabilities.
 
 ## Diagrams
 

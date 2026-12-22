@@ -14,7 +14,7 @@ No OpenAI, Anthropic, or Google key is required for the **robot control loop** w
 |------|----------|--------|
 | Web chat, teleop, WhatsApp/Telegram, skills | **OpenClaw** | [OpenClaw + Ollama](#openclaw--ollama-recommended) |
 | Terminal agent, any Ollama model | **Hermes Agent** | [Hermes + Ollama](#hermes--ollama) |
-| Sandboxed Jetson / NemoClaw stack | **NVIDIA NemoClaw** | [docs/nemoclaw.md](nemoclaw.md) (detailed Ollama recipes) |
+| Sandboxed Jetson / NemoClaw stack | **NVIDIA NemoClaw** | — |
 | Claude / Codex / Gemini | Cloud models | Optional — use this doc only for memory embeddings or Follow Me VLM |
 
 `agenticros init` asks for an OpenAI key — **you can skip it** when using local Ollama with OpenClaw or Hermes.
@@ -70,7 +70,7 @@ node scripts/setup-openclaw-local.cjs
 
 Configure OpenClaw so the **primary inference model** is your Ollama VLM (e.g. `qwen3-vl:8b-instruct` or `qwen3-vl:2b`). How you do this depends on your OpenClaw install:
 
-- **NemoClaw:** `nemoclaw inference set --provider ollama-local --model qwen3-vl:8b-instruct --sandbox <name> --no-verify` — full recipe in [nemoclaw.md](nemoclaw.md).
+- **NemoClaw:** `nemoclaw inference set --provider ollama-local --model qwen3-vl:8b-instruct --sandbox <name> --no-verify`
 - **Vanilla OpenClaw:** during `openclaw onboard`, choose local/Ollama inference, or set `agents.defaults.model.primary` to your model id in `~/.openclaw/openclaw.json`. The gateway must reach `http://localhost:11434` (or your LAN Ollama host).
 
 ### 3. Verify multimodal + tools
@@ -183,8 +183,6 @@ llm:
 
 Reload MCP in Hermes (`/reload-mcp`), then: *"List ROS topics"* or *"What do you see?"*
 
-Full MCP wiring: [hermes-setup.md](hermes-setup.md).
-
 ## Fully local memory (optional)
 
 Semantic memory can use Ollama for embeddings — no cloud key:
@@ -218,8 +216,6 @@ The mem0 backend auto-detects Ollama at `http://localhost:11434` before falling 
 
 ## Related docs
 
-- [nemoclaw.md](nemoclaw.md) — NemoClaw sandbox, policy, and Jetson-tuned Ollama setup
 - [robot-setup.md](robot-setup.md) — robot + gateway deployment modes
 - [memory.md](memory.md) — local embeddings with Ollama
 - [skills.md](skills.md) — Follow Me and other skills
-- [hermes-setup.md](hermes-setup.md) — Hermes MCP + any LLM provider

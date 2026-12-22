@@ -170,8 +170,6 @@ Uses an **absolute path** to the MCP server binary. Sets `AGENTICROS_ROBOT_NAMES
 
 Also offered as an optional step during `agenticros init`.
 
-See **[docs/mcp-setup.md](mcp-setup.md)** for the unified onboarding guide.
-
 ### `agenticros mcp doctor [--json] [--codex] [--hermes] [--claude]`
 
 Validate MCP configuration for Codex, Hermes, and Claude. Exits non-zero on red checks.
@@ -193,8 +191,6 @@ Also offered as an optional step during `agenticros init`.
 
 Validate Codex MCP configuration: global and (when in a workspace) project `.codex/config.toml`, MCP binary path, and namespace policy. Exits non-zero on red checks. With `--json`, emits structured output for scripting.
 
-See **[docs/codex-setup.md](codex-setup.md)** for the full Codex onboarding guide.
-
 ### `agenticros hermes setup`
 
 Register the AgenticROS MCP server for **[Hermes Agent](https://github.com/NousResearch/hermes-agent)**:
@@ -206,8 +202,6 @@ Also offered as an optional step during `agenticros init`. After setup, run `/re
 ### `agenticros hermes doctor [--json]`
 
 Validate Hermes MCP configuration: `~/.hermes/config.yaml`, MCP binary path, and namespace policy. Exits non-zero on red checks. With `--json`, emits structured output for scripting.
-
-See **[docs/hermes-setup.md](hermes-setup.md)** for the full Hermes onboarding guide.
 
 ### `agenticros claude setup [--desktop] [--project]`
 
@@ -319,11 +313,11 @@ Robot skills only. Third-party Agent Skills (`SKILL.md`) are not installed throu
 - **`doctor` shows red checks** → run `agenticros init` to walk through every
   step. Re-run `doctor` afterward. For MCP-specific issues, run
   `agenticros mcp doctor` (or `agenticros codex doctor`, `agenticros hermes doctor`, `agenticros claude doctor`).
-- **MCP tools missing in any client** → run `agenticros mcp setup`. See [mcp-setup.md](mcp-setup.md).
+- **MCP tools missing in any client** → run `agenticros mcp setup`.
 - **Codex `/mcp` does not list agenticros** → run `agenticros mcp setup --codex`
-  (absolute MCP path required). See [codex-setup.md](codex-setup.md).
+  (absolute MCP path required).
 - **Hermes MCP tools missing** → run `agenticros mcp setup --hermes`, then `/reload-mcp`
-  in Hermes. See [hermes-setup.md](hermes-setup.md).
+  in Hermes.
 - **`up` exits immediately** → `agenticros logs <component>` (the CLI now
   records where every child wrote its output) and read the error in context.
 - **`up sim-amr` warns "scripts/sim/run_sim.sh not found"** → simulation

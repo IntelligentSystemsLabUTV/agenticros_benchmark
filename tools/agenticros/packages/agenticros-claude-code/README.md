@@ -4,7 +4,7 @@ MCP (Model Context Protocol) server that exposes AgenticROS ROS2 tools to **Clau
 
 This adapter does **not** provide the config or teleop web UI; use the [OpenClaw plugin](../../packages/agenticros) for that, or run the gateway for the browser-based teleop page.
 
-**Local models (no cloud API):** Claude and Codex still use cloud LLMs. For **fully local** VLM inference with Ollama, use the [OpenClaw plugin](../../packages/agenticros) or [Hermes Agent](../../docs/hermes-setup.md) — see **[docs/local-vlm.md](../../docs/local-vlm.md)**.
+**Local models (no cloud API):** Claude and Codex still use cloud LLMs. For **fully local** VLM inference with Ollama, use the [OpenClaw plugin](../../packages/agenticros) or Hermes Agent — see **[docs/local-vlm.md](../../docs/local-vlm.md)**.
 
 ## Prerequisites
 
@@ -108,7 +108,7 @@ agenticros codex setup --project    # .codex/config.toml in repo root
 agenticros codex doctor
 ```
 
-Then start Codex and run `/mcp` — you should see `agenticros` connected. See [docs/codex-setup.md](../../docs/codex-setup.md) for the full guide.
+Then start Codex and run `/mcp` — you should see `agenticros` connected.
 
 **Option B — `codex mcp add`**
 
@@ -170,8 +170,6 @@ Hermes-specific notes:
 - **Absolute path required.** Same as Codex — Hermes does not spawn MCP servers from the repo root.
 - **Empty namespace.** Leave `AGENTICROS_ROBOT_NAMESPACE: ""` so `agenticros mode real|sim` drives the active robot (same policy as Codex).
 - **Model choice is independent.** OpenRouter, Ollama, or any other Hermes LLM provider does not change AgenticROS MCP setup.
-
-Full guide: [docs/hermes-setup.md](../../docs/hermes-setup.md).
 
 ## Claude desktop app + Claude Dispatch (iOS)
 

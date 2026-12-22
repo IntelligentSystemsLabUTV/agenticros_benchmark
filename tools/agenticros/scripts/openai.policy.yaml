@@ -15,7 +15,7 @@
 #
 # After applying, the gateway hot-reloads automatically — no need to
 # `nemoclaw nemo recover` (and that command's probe gives false negatives
-# in this sandbox anyway; see docs/nemoclaw.md troubleshooting).
+# in this sandbox anyway).
 #
 # Note 1: unlike the rosbridge preset, no `allowed_ips` block is needed —
 # api.openai.com resolves to PUBLIC IPs, so the OpenShell SSRF guard
@@ -53,8 +53,7 @@ network_policies:
       # the request itself — which lets the openshell-router make the
       # outbound api.openai.com hop on behalf of the sandbox without
       # tripping OPA's peer-binary attribution check (which fails for
-      # router-originated connections — see "OpenAI inference fails with
-      # 'failed to resolve peer binary'" in docs/nemoclaw.md).
+      # router-originated connections with "failed to resolve peer binary").
       - host: api.openai.com
         port: 443
         protocol: rest

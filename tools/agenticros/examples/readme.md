@@ -39,5 +39,5 @@ Start with the [TurtleBot3 chat control demo](turtlebot-chat/README.md).
 
 ## Related documentation
 
-- [Missions](../docs/missions.md) · [Skills](../docs/skills.md) · [Roadmap](../docs/roadmap.md)
+- [Missions](../docs/missions.md) · [Skills](../docs/skills.md)
 - [Robot setup](../docs/robot-setup.md) · [Simulation](../docs/simulation.md)
