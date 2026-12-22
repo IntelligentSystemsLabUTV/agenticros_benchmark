@@ -3,7 +3,19 @@ build/*
 install/*
 log/*
 
+# Gazebo models downloaded by scripts/fetch_house_world.sh
+/config/gazebo/
+
+# AgenticROS local state and secrets
+.agenticros/
+.pnpm-store/
+config/agenticros.local.json
+.env
+.env.*
+!.env.example
+
 # Python build products
+.venv/
 __pycache__/
 *.py[cod]
 
