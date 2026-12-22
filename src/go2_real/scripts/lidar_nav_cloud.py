@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Lighter copy of the Mid-360 cloud for the DUA Nav2 on a workstation.
+"""Lighter copy of the Mid-360 cloud for a Nav2 on a workstation.
 
-The costmaps of dua_nav2 (config/go2robot.yaml) take the deskewed Mid-360 cloud:
+The costmaps of such a Nav2 take the deskewed Mid-360 cloud:
 ~200k points/s of 32 bytes (x, y, z, intensity, tag, ring, timestamp), ~6.4 MB/s.
 Nav2 on the PC is a zenoh client of the router on the Jetson, and the local and
 global costmaps live in two processes, so over Wi-Fi the cloud would cross twice
@@ -53,7 +53,7 @@ class LidarNavCloud(Node):
         # Box around the robot in the body frame: points inside are the robot (as in lidar_obstacle_scan).
         self.body_box_min = np.array(p('body_box_min', [-0.45, -0.22, -0.45]).value)
         self.body_box_max = np.array(p('body_box_max', [0.45, 0.22, 0.25]).value)
-        # Obstacle band of the dua_nav2 costmaps (min/max_obstacle_height, global frame).
+        # Obstacle band of the costmaps (min/max_obstacle_height, global frame).
         self.min_height = p('min_height', 0.1).value
         self.max_height = p('max_height', 1.0).value
         # Resolution of the local costmap: one point per cell is enough to mark it.

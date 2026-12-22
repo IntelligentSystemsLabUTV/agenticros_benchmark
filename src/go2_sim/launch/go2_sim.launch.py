@@ -216,7 +216,7 @@ def launch_setup(context):
     if os.environ.get('RMW_IMPLEMENTATION') != 'rmw_zenoh_cpp':
         raise RuntimeError(
             "the simulation runs on rmw_zenoh_cpp like the robot: start the launch with "
-            "RMW_IMPLEMENTATION=rmw_zenoh_cpp (e.g. after `sim_zenoh`)")
+            "RMW_IMPLEMENTATION=rmw_zenoh_cpp (see the README)")
     if LaunchConfiguration('zenoh_router').perform(context).lower() == 'true':
         actions.append(ExecuteProcess(
             cmd=['ros2', 'run', 'rmw_zenoh_cpp', 'rmw_zenohd'], name='zenoh_router', output='log'))
@@ -276,8 +276,8 @@ def launch_setup(context):
     actions.append(ComposableNodeContainer(
         name='container',
         namespace='',
-        package='dua_app_management',
-        executable='dua_component_container_mt',
+        package='rclcpp_components',
+        executable='component_container_mt',
         emulate_tty=True,
         output='both',
         log_cmd=True,

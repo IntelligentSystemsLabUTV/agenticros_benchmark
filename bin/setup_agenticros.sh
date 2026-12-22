@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# Prepare AgenticROS inside the workspace container.
+# Build the ROS 2 workspace and AgenticROS. Extra arguments go to colcon build.
 # The ROS packages are exposed through src/agenticros and built in the main
 # workspace. A compatibility link lets upstream AgenticROS scripts find that
 # same install space at ros2_ws/install.
@@ -25,8 +25,7 @@ fi
 # ROS setup files legitimately inspect unset variables, so disable nounset only
 # while sourcing them and restore strict mode immediately afterwards.
 set +u
-# x86 images install ROS under /opt/ros/jazzy, the Jetson ones build it from
-# source into /opt/ros/jazzy/install.
+# Binary installations are in /opt/ros/jazzy, source builds in /opt/ros/jazzy/install.
 if [[ -f /opt/ros/jazzy/setup.bash ]]; then
   # shellcheck disable=SC1091
   source /opt/ros/jazzy/setup.bash
@@ -37,8 +36,6 @@ fi
 set -u
 
 cd "$WORKSPACE_ROOT"
-# Same command used by the DUA `cbuild` alias. Spell it out because aliases are
-# not expanded reliably from a non-interactive postCreateCommand.
 colcon build \
   --event-handlers console_direct+ \
   --symlink-install \

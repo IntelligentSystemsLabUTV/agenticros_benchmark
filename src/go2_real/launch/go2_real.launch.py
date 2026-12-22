@@ -11,11 +11,11 @@ Started here:
     the agent's camera from the Mid-360 points, for ros2_depth_distance and
     ros2_depth_corridor (the robot has no depth camera);
   - lidar_nav_cloud: /go2robot/agent/nav_cloud, the deskewed Mid-360 cloud reduced
-    to what the dua_nav2 costmaps use (obstacle band, 5 cm voxels, x y z), for the
-    DUA Nav2; nav_cloud:=false leaves it out;
+    to what Nav2 costmaps use (obstacle band, 5 cm voxels, x y z), for a Nav2 that
+    marks obstacles from point clouds; nav_cloud:=false leaves it out;
   - lidar_slam_cloud: /go2robot/agent/slam_cloud, the same reduction of the FAST-LIO2
     registered scan (map frame), for the
-    global costmap of dua_nav2 as a marking-only source; slam_cloud:=false leaves it out;
+    global costmap of such a Nav2 as a marking-only source; slam_cloud:=false leaves it out;
   - lidar_obstacle_scan: /go2robot/agent/scan_obstacles, a 360 deg LaserScan of
     the Mid-360 points 10-70 cm above the floor, for Nav2
     (go2_real_nav.launch.py); obstacle_scan:=false leaves it out.
@@ -72,10 +72,10 @@ def generate_launch_description():
             description='Also publish the obstacle LaserScan for Nav2'),
         DeclareLaunchArgument(
             'slam_cloud', default_value='true',
-            description='Also publish the reduced FAST-LIO2 registered scan for the dua_nav2 global costmap'),
+            description='Also publish the reduced FAST-LIO2 registered scan for a Nav2 global costmap'),
         DeclareLaunchArgument(
             'nav_cloud', default_value='true',
-            description='Also publish the reduced cloud for the dua_nav2 costmaps'),
+            description='Also publish the reduced cloud for Nav2 costmaps'),
         DeclareLaunchArgument(
             'base_height', default_value='0.34',
             description='Standing base height above the floor [m] (camera height - 0.04)'),
@@ -155,7 +155,7 @@ def generate_launch_description():
             parameters=[{
                 'use_sim_time': ParameterValue(LaunchConfiguration('use_sim_time'), value_type=bool),
                 'odom_frame': 'map',
-                # Band of the dua_nav2 costmaps; 10 cm voxels for the 20 cm cells of the global one.
+                # Obstacle band of the costmaps; 10 cm voxels for the 20 cm cells of the global one.
                 'min_height': 0.2,
                 'max_height': 0.6,
                 'voxel': 0.1,

@@ -18,7 +18,6 @@ This repository contains the code, items S1 (ROS 2 workspace), S2 (AgenticROS ex
 | `tools/agenticros` | AgenticROS with the model-agnostic agent |
 | `config` | Agent configuration and Nav2 skill |
 | `scripts` | Agent launcher and download of the house models |
-| `docker` | Containers: `x86-cudev` (workstation with NVIDIA GPU), `x86-dev` (without GPU), `jetson6` (Jetson Orin, JetPack 6) |
 
 The agent is in `tools/agenticros/packages/agenticros-nebius/src`:
 
@@ -30,30 +29,32 @@ The agent is in `tools/agenticros/packages/agenticros-nebius/src`:
 | `vision.ts` | Per-model profiles: box format, image width, JSON-schema support, reasoning switch |
 | `robot.ts` | Robot tools and Nav2 motions |
 
+## Installation
+
+Install the following from their official instructions:
+
+- [ROS 2 Jazzy](https://docs.ros.org/en/jazzy/Installation.html), with [rmw_zenoh](https://github.com/ros2/rmw_zenoh)
+- [Nav2](https://github.com/ros-navigation/navigation2)
+- [Gazebo Harmonic](https://gazebosim.org/docs/harmonic/install/), with [ros_gz](https://github.com/gazebosim/ros_gz) (simulation only)
+- [spark-fast-lio](https://github.com/MIT-SPARK/spark-fast-lio) (real robot only)
+- [Node.js](https://nodejs.org/) 20 or later and [pnpm](https://pnpm.io/installation) 9
+
+This repository is a ROS 2 workspace. Clone it and build:
+
+```bash
+git clone <this repository> ~/workspace && cd ~/workspace
+./bin/setup_agenticros.sh         # builds the ROS 2 workspace and AgenticROS
+./scripts/fetch_house_world.sh    # simulation only: house models (about 105 MB)
+cp .env.example .env              # then set NEBIUS_API_KEY
+```
+
 ## Simulation
 
-Requirements: Linux, Docker, an NVIDIA GPU with the NVIDIA container runtime, and the key of an OpenAI-compatible endpoint. Without a GPU, use `container-x86-dev`: the cameras are rendered in software and the simulation is slower.
-
-```bash
-# on the host, from the root of the repository
-cp .env.example .env          # then set NEBIUS_API_KEY
-cd docker/container-x86-cudev/.devcontainer && docker compose up -d
-docker exec -it devcontainer-go2-agent-x86-cudev-1 zsh
-```
-
-In the container, once:
-
-```bash
-cd ~/workspace
-./bin/setup_agenticros.sh         # builds the ROS 2 workspace and AgenticROS
-./scripts/fetch_house_world.sh    # downloads the house models (about 105 MB)
-```
-
-Then one terminal each, from `~/workspace` after `source install/setup.zsh`:
+One terminal each, from `~/workspace` after `source install/setup.bash`:
 
 ```bash
 # 1. Zenoh router
-zenohd -c /etc/zenoh/rmw/DEFAULT_RMW_ZENOH_ROUTER_CONFIG.json5
+ros2 run rmw_zenoh_cpp rmw_zenohd
 
 # 2. simulation (gui:=true to watch it, slower)
 RMW_IMPLEMENTATION=rmw_zenoh_cpp ros2 launch go2_sim go2_sim.launch.py world:=house gui:=false
@@ -82,7 +83,7 @@ If a model fails or times out, the agent uses a fallback model for the next call
 The robot is a Go2 with a Jetson Orin and a Livox Mid-360. Its driver and its localization are not in this repository. Localization uses the ROS 2 port of FAST-LIO2 in [spark-fast-lio](https://github.com/MIT-SPARK/spark-fast-lio) (topic names checked at commit `17b36d2`). Together they must provide the topics under `/go2robot/go2_control`, `/go2robot/sensors` and `/go2robot/slam`, which the simulation reproduces.
 
 ```bash
-# Jetson (container-jetson6): depth image, obstacle scan, reduced cloud
+# Jetson: depth image, obstacle scan, reduced cloud
 ros2 launch go2_real go2_real.launch.py
 
 # Jetson: Nav2 and exploration
@@ -104,4 +105,4 @@ pnpm --filter @agenticros/nebius test
 
 ## Licence
 
-Apache License 2.0, see [LICENSE](LICENSE). Third-party code keeps its own licence: the CHAMP packages in `src/champ*` are BSD-3-Clause and [AgenticROS](https://github.com/agenticros/agenticros) is Apache-2.0. The containers are based on [DUA](https://github.com/dotX-Automation/dua-foundation). The house is a port of the AWS RoboMaker Small House World, downloaded by the script and not included here.
+Apache License 2.0, see [LICENSE](LICENSE). Third-party code keeps its own licence: the CHAMP packages in `src/champ*` are BSD-3-Clause and [AgenticROS](https://github.com/agenticros/agenticros) is Apache-2.0. The house is a port of the AWS RoboMaker Small House World, downloaded by the script and not included here.

@@ -41,7 +41,7 @@
   gz_type_name: "gz.msgs.CameraInfo"
   direction: GZ_TO_ROS
 # Livox Mid-360. The simulated scan has no motion distortion, so the deskewed
-# cloud (scan_deskewer of the Go2Robot stack, input of the DUA Nav2) is the same.
+# cloud (scan_deskewer of the Go2Robot stack, input of the Nav2 costmaps) is the same.
 - ros_topic_name: "/go2robot/sensors/livox_lidar_driver/point_cloud"
   gz_topic_name: "/go2robot/sensors/livox_lidar_driver/scan/points"
   ros_type_name: "sensor_msgs/msg/PointCloud2"
