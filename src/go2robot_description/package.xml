@@ -1,10 +1,10 @@
 <?xml version="1.0"?>
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
-  <name>dottorcane_description</name>
+  <name>go2robot_description</name>
   <version>1.0.0</version>
-  <description>DottorCane robot description (Unitree Go2 with sensors) for Gazebo and robot_state_publisher.</description>
-  <maintainer email="isl.torvergata@gmail.com">Intelligent Systems Lab</maintainer>
+  <description>Go2Robot robot description (Unitree Go2 with sensors) for Gazebo and robot_state_publisher.</description>
+  <maintainer email="anonymous@example.com">Anonymous</maintainer>
   <license>Apache-2.0</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>

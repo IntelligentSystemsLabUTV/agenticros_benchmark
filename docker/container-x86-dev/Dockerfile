@@ -1,6 +1,6 @@
 # DUA environment image.
 #
-# Roberto Masocco <r.masocco@dotxautomation.com>
+# [author redacted for review]
 #
 # March 9, 2026
 

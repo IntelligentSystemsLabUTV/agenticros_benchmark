@@ -1,4 +1,4 @@
-"""Nav2 for the real Go2 (DottorCane), on a workstation, without a prior map.
+"""Nav2 for the real Go2, on a workstation, without a prior map.
 
     ros2 launch go2_real go2_real_nav.launch.py robot:=<host or IP>
     ros2 launch go2_real go2_real_nav.launch.py robot:=<IP> map_topic:=<OccupancyGrid>
@@ -6,18 +6,18 @@
 
 The Jetson has no Nav2 (JetPack 6): this runs in the x86 container and talks to
 the robot's zenoh router as a client, like rviz.launch.py. On the Jetson, before:
-the DottorCane bringup (dottorcane_slam.launch.py: LIO-SAM map -> map,
+the bringup of the robot (LIO-SAM map -> map,
 EKF odometry) and go2_real.launch.py, which publishes the obstacle scan
-/dottorcane/agent/scan_obstacles from the Mid-360.
+/go2robot/agent/scan_obstacles from the Mid-360.
 
 Started here:
   - Nav2: planner, controller, behaviors, BT navigator, velocity smoother and
-    collision monitor, which writes /dottorcane/go2_control/cmd_vel (arm first);
+    collision monitor, which writes /go2robot/go2_control/cmd_vel (arm first);
   - agenticros_explore: the `explore` action (frontier goals sent to Nav2) on the
     global costmap, or on map_topic when given.
 
 nav2:=dua starts only agenticros_explore, on the DUA Nav2 already running here
-(namespace /dottorcane/dua_nav2: its global costmap and navigate_to_pose); a
+(namespace /go2robot/dua_nav2: its global costmap and navigate_to_pose); a
 second Nav2 would fight it over the cmd_vel. map_frame must be the frame of that
 costmap.
 
@@ -37,7 +37,7 @@ from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 
 PACKAGE = 'go2_real'
-DUA_NAV2 = '/dottorcane/dua_nav2'
+DUA_NAV2 = '/go2robot/dua_nav2'
 
 # The DUA underlay ships BehaviorTree.CPP 4.9 before the 4.10 of /opt/ros/jazzy
 # that Nav2 is built against: /opt/ros/jazzy/lib goes first for the Nav2 processes.
@@ -123,8 +123,8 @@ def launch_setup(context):
                 'map_topic': explore_map,
                 'navigate_action': navigate_action,
                 'map_frame': LaunchConfiguration('map_frame').perform(context),
-                'base_frame': 'dottorcane/base_link',
-                'base_frame_fallback': 'dottorcane/base_link',
+                'base_frame': 'go2robot/base_link',
+                'base_frame_fallback': 'go2robot/base_link',
                 'goal_timeout_s': 75.0,
                 'min_frontier_m': 0.5,
                 # The tilted Mid-360 leaves unknown cells next to the body: skip them.

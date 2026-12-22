@@ -1,20 +1,20 @@
-"""Go2 (DottorCane) simulation in Gazebo Harmonic that looks like the real robot.
+"""Go2 simulation in Gazebo Harmonic that looks like the real robot.
 
     ros2 launch go2_sim go2_sim.launch.py world:=house gui:=false
 
-The simulated robot looks like the real DottorCane (dottorcane repo, branch slam,
+The simulated robot looks like the real robot (its driver and SLAM stack,
 plus go2_real.launch.py) to everything above the simulator:
-  - sensors: Go2 front camera /dottorcane/go2_control/frontvideo/{image_rect_color,
-    camera_info} (1280x720, HFOV 94.7 deg, frame dottorcane/front_camera_link),
-    Livox Mid-360 /dottorcane/sensors/livox_lidar_driver/point_cloud (and
+  - sensors: Go2 front camera /go2robot/go2_control/frontvideo/{image_rect_color,
+    camera_info} (1280x720, HFOV 94.7 deg, frame go2robot/front_camera_link),
+    Livox Mid-360 /go2robot/sensors/livox_lidar_driver/point_cloud (and
     .../point_cloud/deskewed, reduced for the Nav2 costmaps by go2_real) at the pose of the
-    real one (30 deg pitch), IMU /dottorcane/go2_control/imu; no depth camera;
-  - localization: /dottorcane/slam/ekf_global/odometry and map -> dottorcane/base_link,
+    real one (30 deg pitch), IMU /go2robot/go2_control/imu; no depth camera;
+  - localization: /go2robot/slam/ekf_global/odometry and map -> go2robot/base_link,
     with map at the start pose on the floor (the Gazebo pose stands in for EKF +
-    LIO-SAM; the agent never reads /gz/dottorcane/pose);
-  - go2_real.launch.py: depth from the lidar (/dottorcane/agent/depth), the
-    obstacle scan (/dottorcane/agent/scan_obstacles) and the cloud of the Nav2
-    costmaps (/dottorcane/agent/nav_cloud);
+    LIO-SAM; the agent never reads /gz/go2robot/pose);
+  - go2_real.launch.py: depth from the lidar (/go2robot/agent/depth), the
+    obstacle scan (/go2robot/agent/scan_obstacles) and the cloud of the Nav2
+    costmaps (/go2robot/agent/nav_cloud);
   - rmw_zenoh_cpp: start a router on this machine first (`zenohd`, port 7447),
     or pass zenoh_router:=true.
 Nav2 and explore run as on the robot (go2_real_nav.launch.py use_sim_time:=true).
@@ -46,10 +46,10 @@ from launch_ros.parameter_descriptions import ParameterFile
 
 PACKAGE = 'go2_sim'
 
-# Sensors and frames of the real DottorCane (dottorcane_slam.urdf).
-REAL_CAMERA_TOPIC = '/dottorcane/go2_control/frontvideo/image_rect_color'
-REAL_CAMERA_FRAME = 'dottorcane/front_camera_link'
-REAL_LIDAR_FRAME = 'dottorcane/livox_mid360_link'
+# Sensors and frames of the real robot.
+REAL_CAMERA_TOPIC = '/go2robot/go2_control/frontvideo/image_rect_color'
+REAL_CAMERA_FRAME = 'go2robot/front_camera_link'
+REAL_LIDAR_FRAME = 'go2robot/livox_mid360_link'
 # base_link -> sensor: xyz [m], rpy [rad]
 REAL_LIDAR_POSE = ((0.273, 0.0, 0.141), (0.0, math.radians(30.0), 0.0))
 REAL_CAMERA_POSE = ((0.33, 0.0, 0.04), (0.0, 0.0, 0.0))
@@ -58,7 +58,7 @@ REAL_CAMERA_OPTICAL_RPY = (-math.pi / 2.0, 0.0, -math.pi / 2.0)
 REAL_CAMERA_HFOV_DEG = 94.7
 # Standing base height of the simulated Go2 (CHAMP), lower than the real one (0.34 m).
 SIM_BASE_HEIGHT = 0.22
-# Sensors of the DottorCane model (ZED X) that the real robot does not have.
+# Sensors of the Go2Robot model (ZED X) that the real robot does not have.
 ZED_SENSORS = ('left_camera', 'right_camera', 'zedx_depth', 'zedx_imu',
                'zedx_left_camera', 'zedx_right_camera')
 
@@ -86,7 +86,7 @@ def pose_text(xyz, rpy):
 
 
 def real_robot_sdf(src, gt_depth=False):
-    """Copy of the DottorCane SDF with the sensors of the real robot.
+    """Copy of the Go2Robot SDF with the sensors of the real robot.
 
     gt_depth adds a depth camera with the pose and field of view of the front camera, for
     the ground truth of the perception benchmarks only (never read by the agent).
@@ -102,8 +102,8 @@ def real_robot_sdf(src, gt_depth=False):
                 link.remove(sensor)
     base = next(link for link in model.findall('link') if link.get('name') == 'base_link')
     imu = next(s for s in base.findall('sensor') if s.get('type') == 'imu')
-    imu.find('topic').text = 'dottorcane/go2_control/imu'
-    ET.SubElement(imu, 'gz_frame_id').text = 'dottorcane/imu'
+    imu.find('topic').text = 'go2robot/go2_control/imu'
+    ET.SubElement(imu, 'gz_frame_id').text = 'go2robot/imu'
 
     hfov = math.radians(REAL_CAMERA_HFOV_DEG)
     base.append(ET.fromstring(f"""
@@ -111,7 +111,7 @@ def real_robot_sdf(src, gt_depth=False):
         <pose>{pose_text(*REAL_CAMERA_POSE)}</pose>
         <always_on>true</always_on>
         <update_rate>10</update_rate>
-        <topic>dottorcane/go2_control/frontvideo/image_rect_color</topic>
+        <topic>go2robot/go2_control/frontvideo/image_rect_color</topic>
         <camera>
           <horizontal_fov>{hfov:.6f}</horizontal_fov>
           <image><width>1280</width><height>720</height></image>
@@ -140,7 +140,7 @@ def real_robot_sdf(src, gt_depth=False):
         <pose>{pose_text(*REAL_LIDAR_POSE)}</pose>
         <always_on>true</always_on>
         <update_rate>10</update_rate>
-        <topic>dottorcane/sensors/livox_lidar_driver/scan</topic>
+        <topic>go2robot/sensors/livox_lidar_driver/scan</topic>
         <lidar>
           <scan>
             <horizontal><samples>360</samples><resolution>1</resolution>
@@ -157,7 +157,7 @@ def real_robot_sdf(src, gt_depth=False):
         if plugin.get('filename') == 'gz-sim-pose-publisher-system':
             plugin.find('update_frequency').text = '50'
 
-    out = tempfile.NamedTemporaryFile('wb', prefix='dottorcane_real_', suffix='.sdf', delete=False)
+    out = tempfile.NamedTemporaryFile('wb', prefix='go2robot_real_', suffix='.sdf', delete=False)
     with out:
         tree.write(out, xml_declaration=True, encoding='utf-8')
     return out.name
@@ -208,7 +208,7 @@ def launch_setup(context):
         get_package_share_directory(env['package']), env['world'])
 
     actions = [LogInfo(msg=f"[go2_sim] world '{name}': {env['description']}")]
-    # Like the DottorCane stack: rmw_zenoh_cpp. The router (one per host) is
+    # Like the Go2Robot stack: rmw_zenoh_cpp. The router (one per host) is
     # started before the simulation (zenohd), or here with zenoh_router:=true.
     actions.append(SetEnvironmentVariable('RMW_IMPLEMENTATION', 'rmw_zenoh_cpp'))
     # The launch process itself loads the composable nodes into the container
@@ -235,12 +235,12 @@ def launch_setup(context):
 
     # model://go2_description/... must start from the directory containing
     # go2_description. Each package has its own prefix in an isolated colcon
-    # install, so the dottorcane prefix cannot resolve the Go2 meshes.
-    pkg_dottorcane_description = get_package_share_directory(
-        'dottorcane_description')
+    # install, so the go2robot prefix cannot resolve the Go2 meshes.
+    pkg_go2robot_description = get_package_share_directory(
+        'go2robot_description')
     pkg_go2_description = get_package_share_directory('go2_description')
     for resource_root in (
-            os.path.dirname(pkg_dottorcane_description),
+            os.path.dirname(pkg_go2robot_description),
             os.path.dirname(pkg_go2_description)):
         actions.append(
             AppendEnvironmentVariable('GZ_SIM_RESOURCE_PATH', resource_root))
@@ -262,13 +262,13 @@ def launch_setup(context):
         condition=IfCondition(LaunchConfiguration('gui')),
         launch_arguments={'gz_args': '-g -v4 '}.items()))
 
-    urdf_file_dottorcane = os.path.join(
-        pkg_dottorcane_description, 'urdf', 'dottorcane.urdf')
-    sdf_file_dottorcane = real_robot_sdf(
-        os.path.join(pkg_dottorcane_description, 'urdf', 'model.sdf'),
+    urdf_file_go2robot = os.path.join(
+        pkg_go2robot_description, 'urdf', 'go2robot.urdf')
+    sdf_file_go2robot = real_robot_sdf(
+        os.path.join(pkg_go2robot_description, 'urdf', 'model.sdf'),
         gt_depth=LaunchConfiguration('gt_depth').perform(context).lower() == 'true')
-    with open(urdf_file_dottorcane, 'r') as infp:
-        robot_desc_dottorcane = infp.read()
+    with open(urdf_file_go2robot, 'r') as infp:
+        robot_desc_go2robot = infp.read()
 
     ros_gz_bridge_config = os.path.join(
         get_package_share_directory(PACKAGE), 'config', 'go2_bridge.yaml')
@@ -309,22 +309,22 @@ def launch_setup(context):
                     ('in', REAL_CAMERA_TOPIC),
                     ('out/compressed', REAL_CAMERA_TOPIC + '/compressed'),
                 ]),
-            # Robot State Publisher for DottorCane
+            # Robot State Publisher for Go2Robot
             ComposableNode(
                 package='robot_state_publisher',
                 plugin='robot_state_publisher::RobotStatePublisher',
-                name='robot_state_publisher_dottorcane',
+                name='robot_state_publisher_go2robot',
                 parameters=[
                     {'use_sim_time': True},
-                    {'robot_description': robot_desc_dottorcane},
+                    {'robot_description': robot_desc_go2robot},
                     {'publish_frequency': 200.0},
-                    {'frame_prefix': 'dottorcane/'},
+                    {'frame_prefix': 'go2robot/'},
                 ],
-                remappings=[('/joint_states', '/dottorcane/joint_states')]),
+                remappings=[('/joint_states', '/go2robot/joint_states')]),
             # Sensor frames of the real robot, missing from the simulation URDF.
-            static_tf('livox_mid360_tf', 'dottorcane/base_link', REAL_LIDAR_FRAME,
+            static_tf('livox_mid360_tf', 'go2robot/base_link', REAL_LIDAR_FRAME,
                       REAL_LIDAR_POSE[0], REAL_LIDAR_POSE[1]),
-            static_tf('front_camera_tf', 'dottorcane/base_link', REAL_CAMERA_FRAME,
+            static_tf('front_camera_tf', 'go2robot/base_link', REAL_CAMERA_FRAME,
                       REAL_CAMERA_POSE[0], REAL_CAMERA_OPTICAL_RPY),
         ]))
 
@@ -334,7 +334,7 @@ def launch_setup(context):
     def champ_param(kind):
         return ParameterFile(
             param_file=os.path.join(
-                champ_dir, 'config', kind, f'dottorcane_{kind}.yaml'),
+                champ_dir, 'config', kind, f'go2robot_{kind}.yaml'),
             allow_substs=True)
 
     actions.append(Node(
@@ -347,21 +347,21 @@ def launch_setup(context):
             {'publish_joint_states': False},
             {'publish_foot_contacts': False},
             {'publish_joint_control': True},
-            {'joint_controller_topic': '/dottorcane/joint_trajectory'},
-            {'urdf': urdf_file_dottorcane},
+            {'joint_controller_topic': '/go2robot/joint_trajectory'},
+            {'urdf': urdf_file_go2robot},
             champ_param('links'),
             champ_param('joints'),
             champ_param('gait'),
         ],
-        remappings=[('/cmd_vel/smooth', '/dottorcane/go2_control/cmd_vel')]))
+        remappings=[('/cmd_vel/smooth', '/go2robot/go2_control/cmd_vel')]))
 
     # Spawn the robot
     actions.append(Node(
         package='ros_gz_sim',
         executable='create',
         arguments=[
-            '-name', 'dottorcane',
-            '-file', sdf_file_dottorcane,
+            '-name', 'go2robot',
+            '-file', sdf_file_go2robot,
             '-x', str(x), '-y', str(y), '-z', str(z),
             '-R', '0.0', '-P', '0.0', '-Y', str(yaw),
         ],
@@ -373,13 +373,13 @@ def launch_setup(context):
     if places.exists():
         places.unlink()
         actions.append(LogInfo(msg=f'[go2_sim] removed the places of the previous session ({places})'))
-    # Stand-in for EKF + LIO-SAM: /dottorcane/slam/ekf_global/odometry and
-    # map -> dottorcane/base_link, map at the start pose on the floor.
+    # Stand-in for EKF + LIO-SAM: /go2robot/slam/ekf_global/odometry and
+    # map -> go2robot/base_link, map at the start pose on the floor.
     actions.append(Node(
         package=PACKAGE,
         executable='ground_truth_odom.py',
         name='ekf_global',
-        namespace='dottorcane/slam',
+        namespace='go2robot/slam',
         output='screen',
         parameters=[{
             'use_sim_time': True,
@@ -390,7 +390,7 @@ def launch_setup(context):
             'origin_z': 0.0,
             'origin_yaw': yaw,
         }],
-        remappings=[('pose', '/gz/dottorcane/pose'), ('odom', 'ekf_global/odometry')]))
+        remappings=[('pose', '/gz/go2robot/pose'), ('odom', 'ekf_global/odometry')]))
     # Lidar depth and obstacle scan, as on the Jetson.
     actions.append(IncludeLaunchDescription(
         PythonLaunchDescriptionSource(os.path.join(

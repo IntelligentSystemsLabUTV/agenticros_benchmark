@@ -224,7 +224,7 @@ function summarizeObservation(obs: Observation): string {
   return `${target}${occluded}; front clearance ${obs.front_clearance_m != null ? `${obs.front_clearance_m} m` : "unknown"}${doorways}`;
 }
 
-/** System prompt of each step decision (exported for offline replay, logs/rap/scripts/decision_replay.py). */
+/** System prompt of each step decision (exported for the offline decision replay). */
 export const DECISION_SYSTEM =
   "You are the decision module of a quadruped robot controlled through AgenticROS. Each turn you receive the goal, " +
   "the previous steps and the latest observation computed from the camera and depth sensor. Call exactly one tool. " +
@@ -788,7 +788,7 @@ export class GoalAgent {
       if (action.kind === "finish") {
         const message = action.message || (action.success ? "Goal reached." : "Goal not reached.");
         if (action.success && parsed.target && this.cfg.sessionPlaces && this.navigation.navigate) {
-          // Where the robot stands now, facing the target: "torna dal frigorifero" goes back here.
+          // Where the robot stands now, facing the target: "go back to the refrigerator" goes back here.
           const name = parsed.target.description.toLowerCase();
           const saved = await this.robot.savePlace(name, `${name}: reached with "${goal}", the robot was facing the target`);
           log(`[Memory] place "${name}" ${saved.ok ? "saved" : `not saved: ${saved.text.slice(0, 120)}`}`);

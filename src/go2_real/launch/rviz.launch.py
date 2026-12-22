@@ -1,10 +1,10 @@
-"""RViz for the real Go2 (DottorCane) and the AgenticROS inputs.
+"""RViz for the real Go2 and the AgenticROS inputs.
 
     ros2 launch go2_real rviz.launch.py                          # on the Jetson
     ros2 launch go2_real rviz.launch.py robot:=<host or IP>      # from a workstation
     ros2 launch go2_real rviz.launch.py camera:=<image topic>    # another camera
 
-The DottorCane stack runs on rmw_zenoh_cpp with a zenoh router on port 7447. On
+The Go2Robot stack runs on rmw_zenoh_cpp with a zenoh router on port 7447. On
 the Jetson RViz reaches the local router. From another machine `robot` makes the
 RViz session connect straight to the robot's router (ZENOH_CONFIG_OVERRIDE), so no
 router is needed on the workstation. `camera` replaces the camera topic of the
@@ -19,7 +19,7 @@ from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, ExecuteProcess, OpaqueFunction, SetEnvironmentVariable
 from launch.substitutions import LaunchConfiguration
 
-CAMERA_TOPIC = '/dottorcane/go2_control/frontvideo/image_rect_color'
+CAMERA_TOPIC = '/go2robot/go2_control/frontvideo/image_rect_color'
 
 
 def launch_setup(context):

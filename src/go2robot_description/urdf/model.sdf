@@ -1,5 +1,5 @@
 <sdf version='1.11'>
-  <model name='dottorcane'>
+  <model name='go2robot'>
     <link name='base_link'>
       <inertial>
         <pose>0.021203083766608899 0 -0.0053470661467359907 0 0 0</pose>
@@ -52,7 +52,7 @@
         <geometry>
           <mesh>
             <scale>1 1 1</scale>
-            <uri>model://dottorcane_description/meshes/zedx.stl</uri>
+            <uri>model://go2robot_description/meshes/zedx.stl</uri>
           </mesh>
         </geometry>
       </collision>
@@ -87,7 +87,7 @@
         <geometry>
           <mesh>
             <scale>1 1 1</scale>
-            <uri>model://dottorcane_description/meshes/zedx.stl</uri>
+            <uri>model://go2robot_description/meshes/zedx.stl</uri>
           </mesh>
         </geometry>
         <material>
@@ -99,7 +99,7 @@
         <always_on>true</always_on>
         <update_rate>200</update_rate>
         <visualize>true</visualize>
-        <topic>dottorcane/imu</topic>
+        <topic>go2robot/imu</topic>
         <pose>-0.025569999999999999 0 0.042320000000000003 0 0 0</pose>
         <imu/>
       </sensor>
@@ -107,7 +107,7 @@
         <always_on>true</always_on>
         <visualize>true</visualize>
         <update_rate>15</update_rate>
-        <topic>dottorcane/sensors/left_camera/image_rect_color</topic>
+        <topic>go2robot/sensors/left_camera/image_rect_color</topic>
         <camera>
           <horizontal_fov>1.9198</horizontal_fov>
           <image>
@@ -120,13 +120,13 @@
           </clip>
         </camera>
         <pose>0 0.095000000000000001 0.16500000000000001 -1.5700899171838086e-16 -3.2679500000000006e-07 1.5708</pose>
-        <gz_frame_id>dottorcane/left_camera_link</gz_frame_id>
+        <gz_frame_id>go2robot/left_camera_link</gz_frame_id>
       </sensor>
       <sensor name='right_camera' type='camera'>
         <always_on>true</always_on>
         <visualize>true</visualize>
         <update_rate>15</update_rate>
-        <topic>dottorcane/sensors/right_camera/image_rect_color</topic>
+        <topic>go2robot/sensors/right_camera/image_rect_color</topic>
         <camera>
           <horizontal_fov>1.9198</horizontal_fov>
           <image>
@@ -139,7 +139,7 @@
           </clip>
         </camera>
         <pose>0 -0.095000000000000001 0.16500000000000001 -1.2839201006517239e-16 -3.2679500000000011e-07 -1.5708</pose>
-        <gz_frame_id>dottorcane/right_camera_link</gz_frame_id>
+        <gz_frame_id>go2robot/right_camera_link</gz_frame_id>
       </sensor>
     </link>
     <joint name='FL_hip_joint' type='revolute'>
@@ -1001,7 +1001,7 @@
         <always_on>true</always_on>
         <visualize>true</visualize>
         <update_rate>5</update_rate>
-        <topic>dottorcane/slam/zed_x_driver/left/sd/image_rect_color</topic>
+        <topic>go2robot/slam/zed_x_driver/left/sd/image_rect_color</topic>
         <camera>
           <horizontal_fov>1.9198</horizontal_fov>
           <image>
@@ -1013,7 +1013,7 @@
             <far>10</far>
           </clip>
         </camera>
-        <gz_frame_id>dottorcane/zedx_link</gz_frame_id>
+        <gz_frame_id>go2robot/zedx_link</gz_frame_id>
       </sensor>
     </link>
     <joint name='zedx_imu_joint' type='fixed'>
@@ -1058,8 +1058,8 @@
         <always_on>true</always_on>
         <update_rate>100</update_rate>
         <visualize>true</visualize>
-        <topic>dottorcane/slam/zed_x_driver/imu</topic>
-        <gz_frame_id>dottorcane/zedx_imu_link</gz_frame_id>
+        <topic>go2robot/slam/zed_x_driver/imu</topic>
+        <gz_frame_id>go2robot/zedx_imu_link</gz_frame_id>
         <imu/>
       </sensor>
     </link>
@@ -1115,7 +1115,7 @@
         <always_on>true</always_on>
         <visualize>true</visualize>
         <update_rate>15</update_rate>
-        <topic>dottorcane/slam/zed_x_driver/left/image_rect_color/image</topic>
+        <topic>go2robot/slam/zed_x_driver/left/image_rect_color/image</topic>
         <camera>
           <horizontal_fov>1.9198</horizontal_fov>
           <image>
@@ -1127,7 +1127,7 @@
             <far>25</far>
           </clip>
         </camera>
-        <gz_frame_id>dottorcane/zedx_left_link</gz_frame_id>
+        <gz_frame_id>go2robot/zedx_left_link</gz_frame_id>
       </sensor>
     </link>
     <joint name='zedx_right_joint' type='fixed'>
@@ -1182,7 +1182,7 @@
         <always_on>true</always_on>
         <visualize>true</visualize>
         <update_rate>15</update_rate>
-        <topic>dottorcane/slam/zed_x_driver/right/image_rect_color/image</topic>
+        <topic>go2robot/slam/zed_x_driver/right/image_rect_color/image</topic>
         <camera>
           <horizontal_fov>1.9198</horizontal_fov>
           <image>
@@ -1194,14 +1194,14 @@
             <far>25</far>
           </clip>
         </camera>
-        <gz_frame_id>dottorcane/zedx_left_link</gz_frame_id>
+        <gz_frame_id>go2robot/zedx_left_link</gz_frame_id>
       </sensor>
     </link>
     <plugin name='gz::sim::systems::JointStatePublisher' filename='gz-sim-joint-state-publisher-system'>
-      <topic>model/dottorcane/joint_state</topic>
+      <topic>model/go2robot/joint_state</topic>
     </plugin>
     <plugin name='gz::sim::systems::PosePublisher' filename='gz-sim-pose-publisher-system'>
-      <topic>dottorcane/pose</topic>
+      <topic>go2robot/pose</topic>
       <publish_link_pose>false</publish_link_pose>
       <publish_model_pose>true</publish_model_pose>
       <publish_nested_model_pose>true</publish_nested_model_pose>
@@ -1210,7 +1210,7 @@
       <update_frequency>10</update_frequency>
     </plugin>
     <plugin name='gz::sim::systems::JointTrajectoryController' filename='gz-sim-joint-trajectory-controller-system'>
-      <topic>model/dottorcane/joint_trajectory</topic>
+      <topic>model/go2robot/joint_trajectory</topic>
       <joint_name>FL_hip_joint</joint_name>
       <position_p_gain>300</position_p_gain>
       <position_i_gain>0.5</position_i_gain>

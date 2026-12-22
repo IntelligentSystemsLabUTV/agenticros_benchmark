@@ -1,6 +1,6 @@
 # DUA environment image.
 #
-# Roberto Masocco <r.masocco@dotxautomation.com>
+# [author redacted for review]
 #
 # March 9, 2026
 
@@ -31,7 +31,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 # JetPack 6 is Ubuntu 22.04 and the base builds ROS 2 Jazzy from source, so the
 # ros-jazzy-* packages of the x86 image (Nav2, MoveIt, rosbridge, turtlebot3) do
 # not exist here: the real robot runs the agent without Nav2. rmw_zenoh_cpp, which
-# the DottorCane stack uses, is part of the base ROS build.
+# the Go2Robot stack uses, is part of the base ROS build.
 COPY --from=node:22-bookworm-slim /usr/local/ /usr/local/
 
 RUN npm install --global pnpm@9.15.4 && \

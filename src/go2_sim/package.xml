@@ -3,8 +3,8 @@
 <package format="3">
   <name>go2_sim</name>
   <version>0.1.0</version>
-  <description>Gazebo Harmonic simulation of the Go2 (DottorCane) with the sensors, topics, frames and middleware of the real robot</description>
-  <maintainer email="leo.gal.03@gmail.com">Leonardo</maintainer>
+  <description>Gazebo Harmonic simulation of the Go2 with the sensors, topics, frames and middleware of the real robot</description>
+  <maintainer email="anonymous@example.com">Anonymous</maintainer>
   <license>Apache-2.0</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
@@ -13,7 +13,7 @@
   <exec_depend>champ_base</exec_depend>
   <exec_depend>champ_config</exec_depend>
   <exec_depend>compressed_image_transport</exec_depend>
-  <exec_depend>dottorcane_description</exec_depend>
+  <exec_depend>go2robot_description</exec_depend>
   <exec_depend>dua_app_management</exec_depend>
   <exec_depend>geometry_msgs</exec_depend>
   <exec_depend>go2_description</exec_depend>

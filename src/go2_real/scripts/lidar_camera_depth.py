@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Depth image for AgenticROS from the Livox Mid-360, aligned with the Go2 front camera.
 
-The real DottorCane has no depth camera: the agent's ros2_depth_distance (distance
+The real Go2Robot has no depth camera: the agent's ros2_depth_distance (distance
 inside the target box) and ros2_depth_corridor (nearest obstacle in front of the
 body) read a 32FC1 image instead. This node projects the last `window` seconds of
 lidar points into the rectified front camera and publishes, per pixel, the nearest
@@ -69,7 +69,7 @@ class LidarCameraDepth(Node):
     def __init__(self):
         super().__init__('lidar_camera_depth')
         p = self.declare_parameter
-        self.body_frame = p('body_frame', 'dottorcane/base_link').value
+        self.body_frame = p('body_frame', 'go2robot/base_link').value
         # Empty: the frame_id of camera_info.
         self.camera_frame = p('camera_frame', '').value
         # optical (z forward), body (x forward) or auto (from the transform to the body).

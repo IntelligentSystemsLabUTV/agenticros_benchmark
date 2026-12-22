@@ -1,12 +1,12 @@
 {
-  "name": "hackathon-physical-ai-jetson6",
+  "name": "go2-agent-jetson6",
   "dockerComposeFile": [
     "docker-compose.yaml"
   ],
   // Only start this service
-  "service": "hackathon-physical-ai-jetson6",
+  "service": "go2-agent-jetson6",
   "runServices": [
-    "hackathon-physical-ai-jetson6"
+    "go2-agent-jetson6"
   ],
   // Stop container if VS Code is shut down
   "shutdownAction": "stopCompose",

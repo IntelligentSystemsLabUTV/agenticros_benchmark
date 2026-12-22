@@ -2,8 +2,8 @@
 
 # DUA submodules management function.
 #
-# Roberto Masocco <r.masocco@dotxautomation.com>
-# Alessandro Tenaglia <a.tenaglia@dotxautomation.com>
+# [author redacted for review]
+# [author redacted for review]
 #
 # June 14, 2024
 
@@ -25,7 +25,7 @@ function dua-submod {
   function usage {
     echo >&2 "Usage:"
     echo >&2 "    dua-submod [update|status]"
-    echo >&2 "See dua-template.md for more info."
+    echo >&2 "See https://github.com/dotX-Automation/dua-template for more info."
   }
 
   if [[ "${1-}" =~ ^-*h(elp)?$ ]]; then

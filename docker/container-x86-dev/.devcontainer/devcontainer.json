@@ -1,12 +1,12 @@
 {
-  "name": "hackathon-physical-ai-x86-dev",
+  "name": "go2-agent-x86-dev",
   "dockerComposeFile": [
     "docker-compose.yaml"
   ],
   // Only start this service
-  "service": "hackathon-physical-ai-x86-dev",
+  "service": "go2-agent-x86-dev",
   "runServices": [
-    "hackathon-physical-ai-x86-dev"
+    "go2-agent-x86-dev"
   ],
   // Stop container if VS Code is shut down
   "shutdownAction": "stopCompose",

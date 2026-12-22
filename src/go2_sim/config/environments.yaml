@@ -1,4 +1,4 @@
-# Gazebo environments for the Go2 (DottorCane) simulation.
+# Gazebo environments for the Go2 simulation.
 #
 #   ros2 launch go2_sim go2_sim.launch.py world:=<name>
 #

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Obstacle LaserScan for Nav2 from the Livox Mid-360 of the real Go2 (DottorCane).
+"""Obstacle LaserScan for Nav2 from the Livox Mid-360 of the real Go2.
 
 Nav2 runs on a workstation over Wi-Fi: streaming the whole point cloud (~200k
 points/s) there is too heavy, so this node runs on the Jetson and sends a 360 deg
@@ -56,7 +56,7 @@ class LidarObstacleScan(Node):
     def __init__(self):
         super().__init__('lidar_obstacle_scan')
         p = self.declare_parameter
-        self.body_frame = p('body_frame', 'dottorcane/base_link').value
+        self.body_frame = p('body_frame', 'go2robot/base_link').value
         self.odom_frame = p('odom_frame', 'map').value
         # Standing base height above the floor (camera at 0.38 m, 4 cm above the base).
         self.base_height = p('base_height', 0.34).value

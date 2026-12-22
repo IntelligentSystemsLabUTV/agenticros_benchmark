@@ -1,8 +1,8 @@
 {
-  "name": "@hackathon-physical-ai/go2-nav2-root",
+  "name": "@go2-agent/go2-nav2-root",
   "version": "0.1.0",
   "private": true,
-  "description": "Nav2 of this repository at the root namespace (go2_real_nav.launch.py: on the PC for the real Go2, use_sim_time:=true in the simulation). Same capability as go2-nav2-dua, action /navigate_to_pose.",
+  "description": "Nav2 of this repository at the root namespace (go2_real_nav.launch.py: on the PC for the real Go2, use_sim_time:=true in the simulation). Action /navigate_to_pose.",
   "agenticros": {
     "id": "go2-nav2-root",
     "capabilities": [

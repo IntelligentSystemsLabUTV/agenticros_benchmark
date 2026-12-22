@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.8)
-project(dottorcane_description)
+project(go2robot_description)
 
 find_package(ament_cmake REQUIRED)
 

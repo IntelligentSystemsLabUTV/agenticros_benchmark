@@ -1,6 +1,6 @@
 # DUA environment container management settings.
 #
-# Roberto Masocco <r.masocco@dotxautomation.com>
+# [author redacted for review]
 #
 # March 9, 2026
 
@@ -19,19 +19,19 @@
 # limitations under the License.
 
 services:
-  hackathon-physical-ai-x86-cudev:
+  go2-agent-x86-cudev:
     build:
       context: ../
       network: host
       dockerfile: Dockerfile
       args:
         - USER_UID=1000
-    image: hackathon-physical-ai:x86-cudev
+    image: go2-agent:x86-cudev
     environment:
       TERM: xterm-256color
       DISPLAY:
       SHELL: /usr/bin/zsh
-      AGENTICROS_CONFIG_PATH: /home/neo/workspace/config/agenticros.json
+      AGENTICROS_CONFIG_PATH: /home/neo/workspace/config/agenticros.rootnav2.json
       __NV_PRIME_RENDER_OFFLOAD: "1"
       __GLX_VENDOR_LIBRARY_NAME: "nvidia"
     user: neo

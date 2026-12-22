@@ -2,7 +2,7 @@
 
 # DUA subtrees management function.
 #
-# Roberto Masocco <r.masocco@dotxautomation.com>
+# [author redacted for review]
 #
 # March 9, 2026
 
@@ -24,7 +24,7 @@ function dua-subtree {
   function usage {
     echo >&2 "Usage:"
     echo >&2 "    dua-subtree [add|remove|pull|push|remote-add|remote-remove] ARGS"
-    echo >&2 "See dua-template.md for more info."
+    echo >&2 "See https://github.com/dotX-Automation/dua-template for more info."
   }
 
   if [[ "${1-}" =~ ^-*h(elp)?$ ]]; then

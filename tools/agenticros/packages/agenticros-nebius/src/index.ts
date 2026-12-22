@@ -16,7 +16,7 @@ const DEFAULT_BASE_URL = "https://api.tokenfactory.nebius.com/v1/";
 const DEFAULT_REASONING_MODEL = "nvidia/Nemotron-3_5-Lightning";
 // Grounds targets with boxes (vision.ts). Kimi-K2.6, the October default, was withdrawn in
 // November 2026; Inkling-2-Small gave the best boxes and fewest false positives in the
-// November simulation benchmark (logs/rap, tex/research/EXPERIMENTS.md).
+// November simulation benchmark.
 const DEFAULT_VISION_MODEL = "thinkingmachines/Inkling-2-Small";
 // Reasoning switched off per model family when NEBIUS_REASONING_EXTRA is unset: the
 // provider turned Lightning's reasoning on by default (8-20 s per call, 43% parsing accuracy).
@@ -149,16 +149,37 @@ async function main(): Promise<void> {
   // Without a map, the free-space rule picks where to explore by default. With "vision" the
   // vision model picks it from the views of each turn (box-grounding models only): better
   // offline (58-65% of the walks toward the target's room against 38%), but in 16 closed-loop
-  // runs in the house both reached a west-wing target 1 time in 5 (parent docs/ESPLORAZIONE_GRAFO.md).
+  // runs in the house both reached a west-wing target 1 time in 5.
   const requestedChoice = envChoice("NEBIUS_EXPLORE_CHOICE", ["vision", "open"] as const) ?? "open";
   const exploreChoice = requestedChoice === "vision" && vision.grounding !== "box" ? "open" : requestedChoice;
   process.stderr.write(`[Explore] choice=${exploreChoice}\n`);
   // Obstacles lower than the camera, from a 3D corridor of the depth image (NEBIUS_DEPTH_CORRIDOR=off: band only).
   const depthCorridor = (envChoice("NEBIUS_DEPTH_CORRIDOR", ["on", "off"] as const) ?? "on") === "on" && !!robot.opts.depthTopic;
   const hfovDeg = envPositive("NEBIUS_CAMERA_HFOV_DEG", 110, 179);
+  const visionBaseUrl = envString("NEBIUS_VISION_BASE_URL");
+  const visionExtraBody = envString("NEBIUS_VISION_EXTRA_BODY");
+  const primaryEndpoint = visionBaseUrl
+    ? {
+        api: new OpenAI({
+          apiKey: requiredEnv(envString("NEBIUS_VISION_API_KEY_VAR") ?? "OPENROUTER_API_KEY"),
+          baseURL: visionBaseUrl,
+          timeout: 60_000,
+          maxRetries: 1,
+        }),
+        model: envString("NEBIUS_VISION_API_MODEL") ?? visionModel,
+        ...(visionExtraBody ? { extraBody: JSON.parse(visionExtraBody) as Record<string, unknown> } : {}),
+        extraTokens: envNumber("NEBIUS_VISION_EXTRA_TOKENS", 0),
+      }
+    : undefined;
+  if (primaryEndpoint) {
+    process.stderr.write(
+      `[Perception] ${visionModel} via ${visionBaseUrl} as ${primaryEndpoint.model}, extra ${visionExtraBody ?? "{}"}, +${primaryEndpoint.extraTokens} tokens\n`,
+    );
+  }
   const perception = new Perception(api, {
     vision,
     visionModel,
+    ...(primaryEndpoint ? { primaryEndpoint } : {}),
     hfovDeg,
     minConfidence: envNumber("NEBIUS_DETECTION_MIN_CONFIDENCE", 0.35),
     verifyBelowConfidence: strongConfidence,

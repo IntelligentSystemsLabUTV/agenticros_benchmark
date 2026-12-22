@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <!--
-  AWS RoboMaker Small House, adapted for the Go2 (DottorCane) simulation.
+  AWS RoboMaker Small House, adapted for the Go2 simulation.
 
   Models and layout: aws-robotics/aws-robomaker-small-house-world (MIT-0),
   Gazebo Harmonic port from pantelis/turtlebot-maze

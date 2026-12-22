@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Lighter copy of the Mid-360 cloud for the DUA Nav2 on a workstation (DottorCane).
+"""Lighter copy of the Mid-360 cloud for the DUA Nav2 on a workstation.
 
-The costmaps of dua_nav2 (config/dottorcane.yaml) take the deskewed Mid-360 cloud:
+The costmaps of dua_nav2 (config/go2robot.yaml) take the deskewed Mid-360 cloud:
 ~200k points/s of 32 bytes (x, y, z, intensity, tag, ring, timestamp), ~6.4 MB/s.
 Nav2 on the PC is a zenoh client of the router on the Jetson, and the local and
 global costmaps live in two processes, so over Wi-Fi the cloud would cross twice
@@ -49,7 +49,7 @@ class LidarNavCloud(Node):
         super().__init__('lidar_nav_cloud')
         p = self.declare_parameter
         self.odom_frame = p('odom_frame', 'map').value
-        self.body_frame = p('body_frame', 'dottorcane/base_link').value
+        self.body_frame = p('body_frame', 'go2robot/base_link').value
         # Box around the robot in the body frame: points inside are the robot (as in lidar_obstacle_scan).
         self.body_box_min = np.array(p('body_box_min', [-0.45, -0.22, -0.45]).value)
         self.body_box_max = np.array(p('body_box_max', [0.45, 0.22, 0.25]).value)

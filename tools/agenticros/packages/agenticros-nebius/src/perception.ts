@@ -59,8 +59,14 @@ export interface PerceptionOptions {
   fallbackVisionModel?: string;
   fallbackVision?: VisionProfile;
   /**
-   * Local detector served over HTTP (NEBIUS_DETECTOR_URL, e.g. RF-DETR or YOLO26 on the GPU,
-   * logs/rap/scripts/detector_server.py) instead of the in-process YOLOv8n ONNX on the CPU.
+   * The primary vision model served by another OpenAI-compatible endpoint (NEBIUS_VISION_BASE_URL): its model id,
+   * provider fields replacing the profile's (NEBIUS_VISION_EXTRA_BODY) and extra output tokens for endpoints where
+   * reasoning cannot be switched off (NEBIUS_VISION_EXTRA_TOKENS). The fallback stays on the main client.
+   */
+  primaryEndpoint?: { api: OpenAI; model: string; extraBody?: Record<string, unknown>; extraTokens: number };
+  /**
+   * Local detector served over HTTP (NEBIUS_DETECTOR_URL, e.g. RF-DETR or YOLO26 on the GPU)
+   * instead of the in-process YOLOv8n ONNX on the CPU.
    */
   detectorUrl?: string;
 }
@@ -87,8 +93,8 @@ export interface ExploreChoice {
 /**
  * Crop check reply: the object is named before the verdict. Asked for the verdict first, the
  * model confirmed 46 of 131 look-alike crops of the house (34 of 49 tables as a desk); naming
- * it first, with parts of the target accepted, 19 of 131, at 35 of 45 targets against 38
- * (parent scripts/vision_eval/verify_eval.py). A sofa still passes for a bed about 1 time in 3.
+ * it first, with parts of the target accepted, 19 of 131, at 35 of 45 targets against 38.
+ * A sofa still passes for a bed about 1 time in 3.
  */
 const VERIFY_SCHEMA = {
   type: "object",
@@ -185,20 +191,22 @@ export class Perception {
     maxTokens: number,
     schema?: Record<string, unknown>,
   ): Promise<string> {
-    const request = (model: string, vision: VisionProfile, maxRetries: number) =>
-      this.api.chat.completions.create(
+    const request = (model: string, vision: VisionProfile, maxRetries: number) => {
+      const alt = model === this.opts.visionModel ? this.opts.primaryEndpoint : undefined;
+      return (alt?.api ?? this.api).chat.completions.create(
         {
-          model,
+          model: alt?.model ?? model,
           temperature: 0,
-          max_tokens: maxTokens,
+          max_tokens: maxTokens + (alt?.extraTokens ?? 0),
           messages,
           ...(schema && vision.structuredOutput
             ? { response_format: { type: "json_schema" as const, json_schema: { name: "observation", schema, strict: true } } }
             : {}),
-          ...vision.extraBody,
+          ...(alt?.extraBody ?? vision.extraBody),
         } as OpenAI.Chat.Completions.ChatCompletionCreateParamsNonStreaming,
         { timeout: VISION_TIMEOUT_MS, maxRetries },
       );
+    };
     const startedAt = performance.now();
     const fallback = this.opts.fallbackVisionModel && this.opts.fallbackVision ? this.opts.fallbackVisionModel : null;
     const onFallback = fallback !== null && this.fallbackCalls > 0;
@@ -470,7 +478,7 @@ export class Perception {
   /**
    * Where to explore after a full turn without the target: the vision model sees all the
    * views of the turn at once and picks one, plus the point to walk toward in it. Measured on
-   * the house frames (parent scripts/vision_eval/explore_choice_eval.py): a 2.5 m walk that
+   * the house frames: a 2.5 m walk that
    * way got closer to the target's room in 58% of the cases (74% for rooms behind a passage),
    * against 38% (21%) for the most open direction.
    */

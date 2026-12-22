@@ -19,6 +19,6 @@ config/agenticros.local.json
 __pycache__/
 *.py[cod]
 
-# Uncomment the following to avoid pushing personal configurations
-# .vscode/
+# Editor settings
+.vscode/
 

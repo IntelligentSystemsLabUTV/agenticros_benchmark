@@ -1,6 +1,6 @@
 # DUA environment container management settings.
 #
-# Roberto Masocco <r.masocco@dotxautomation.com>
+# [author redacted for review]
 #
 # March 9, 2026
 
@@ -19,19 +19,19 @@
 # limitations under the License.
 
 services:
-  hackathon-physical-ai-jetson6:
+  go2-agent-jetson6:
     build:
       context: ../
       network: host
       dockerfile: Dockerfile
       args:
         - USER_UID=1000
-    image: hackathon-physical-ai:jetson6
+    image: go2-agent:jetson6
     environment:
       TERM: xterm-256color
       DISPLAY:
       SHELL: /usr/bin/zsh
-      AGENTICROS_CONFIG_PATH: /home/neo/workspace/config/agenticros.json
+      AGENTICROS_CONFIG_PATH: /home/neo/workspace/config/agenticros.rootnav2.json
       GO2_TARGET: real
     user: neo
     group_add:

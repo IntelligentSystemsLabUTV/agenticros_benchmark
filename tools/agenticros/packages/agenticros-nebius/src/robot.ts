@@ -110,7 +110,7 @@ function navigationResult(text: string, isError: boolean): NavigationResult {
 export class RobotTools {
   /** Set on Ctrl-C: no further motion command is sent. */
   aborted = false;
-  /** Namespace of the Nav2 behaviors (e.g. /dottorcane/dua_nav2, "" for a Nav2 at the root), found with navigate_to_pose. */
+  /** Namespace of the Nav2 behaviors ("" for a Nav2 at the root, as in go2_real_nav.launch.py), found with navigate_to_pose. */
   private behaviorNamespace: string | null = null;
 
   constructor(
@@ -228,7 +228,7 @@ export class RobotTools {
     if (this.behaviorNamespace === null) {
       throw new Error(
         `Nav2 behaviors (spin, drive_on_heading, backup) not found: ${label} refused, the agent never publishes cmd_vel ` +
-          "itself (start dua_nav2 before the agent, or NEBIUS_NAV2_MOTION=off for timed cmd_vel motions)",
+          "itself (start go2_real_nav.launch.py before the agent, or NEBIUS_NAV2_MOTION=off for timed cmd_vel motions)",
       );
     }
     const startedAt = performance.now();

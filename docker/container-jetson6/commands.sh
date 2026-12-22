@@ -2,7 +2,7 @@
 
 # Project-specific shell functions and commands.
 #
-# Roberto Masocco <r.masocco@dotxautomation.com>
+# [author redacted for review]
 #
 # March 9, 2026
 
@@ -38,20 +38,20 @@ agenticros() {
   /home/neo/workspace/tools/agenticros/agenticros "$@"
 }
 
-# The DottorCane stack talks over rmw_zenoh_cpp (router on port 7447), while
+# The Go2Robot stack talks over rmw_zenoh_cpp (router on port 7447), while
 # ros2init selects rmw_fastrtps_cpp: run this before ros2 CLI commands.
-dottorcane_zenoh() {
+go2robot_zenoh() {
   export RMW_IMPLEMENTATION=rmw_zenoh_cpp
 }
 
 # go2_control accepts cmd_vel only after the arm action (as `arm` in the
-# DottorCane container). Disarm stops accepting it.
-dottorcane_arm() {
-  dottorcane_zenoh
-  ros2 action send_goal -f /dottorcane/go2_control/arm dua_hardware_interfaces/action/Arm "{}"
+# Go2Robot container). Disarm stops accepting it.
+go2robot_arm() {
+  go2robot_zenoh
+  ros2 action send_goal -f /go2robot/go2_control/arm dua_hardware_interfaces/action/Arm "{}"
 }
 
-dottorcane_disarm() {
-  dottorcane_zenoh
-  ros2 action send_goal -f /dottorcane/go2_control/disarm dua_hardware_interfaces/action/Disarm "{}"
+go2robot_disarm() {
+  go2robot_zenoh
+  ros2 action send_goal -f /go2robot/go2_control/disarm dua_hardware_interfaces/action/Disarm "{}"
 }

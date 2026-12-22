@@ -16,9 +16,9 @@ On the real robot this role belongs to the state estimator (leg odometry +
 IMU); in simulation the ground truth stands in for it.
 
 With origin_x/y/z/yaw set to the spawn pose on the floor and odom_frame:=map, it
-stands in for the EKF of the DottorCane stack instead: map is the start pose of
+stands in for the EKF of the Go2Robot stack instead: map is the start pose of
 the robot (as for LIO-SAM without a prior map) and map -> base_link is published
-directly, like /dottorcane/slam/ekf_global/odometry on the real robot.
+directly, like /go2robot/slam/ekf_global/odometry on the real robot.
 """
 
 import math
@@ -39,9 +39,9 @@ class GroundTruthOdom(Node):
 
     def __init__(self):
         super().__init__('ground_truth_odom')
-        self.odom_frame = self.declare_parameter('odom_frame', 'dottorcane/odom').value
-        self.base_frame = self.declare_parameter('base_frame', 'dottorcane/base_link').value
-        self.ground_frame = self.declare_parameter('ground_frame', 'dottorcane/base_ground').value
+        self.odom_frame = self.declare_parameter('odom_frame', 'go2robot/odom').value
+        self.base_frame = self.declare_parameter('base_frame', 'go2robot/base_link').value
+        self.ground_frame = self.declare_parameter('ground_frame', 'go2robot/base_ground').value
         # Weight of the newest finite-difference velocity (1.0 = no filtering).
         self.alpha = self.declare_parameter('velocity_filter_alpha', 0.5).value
         self.publish_tf = self.declare_parameter('publish_tf', True).value

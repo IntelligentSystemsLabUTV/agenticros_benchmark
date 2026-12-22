@@ -43,8 +43,8 @@ const PROFILES: Record<string, VisionProfile> = {
     structuredOutput: false,
   },
   // Serverless vision models of November 2026 (Kimi-K2.6 and MiniCPM-V-4.5 were withdrawn).
-  // Reasoning switched off, or to its minimum, with the field measured in the parent's
-  // logs/rap/scripts/probe_thinking.py (zero reasoning tokens, lowest latency).
+  // Reasoning switched off, or to its minimum, with the field that gave
+  // zero reasoning tokens and the lowest latency.
   "moonshotai/Kimi-K3": { grounding: "box", width: 1024, extraBody: { chat_template_kwargs: { thinking: false } }, structuredOutput: true },
   "moonshotai/Kimi-K3.1-Pro": { grounding: "box", width: 1024, extraBody: { chat_template_kwargs: { thinking: false } }, structuredOutput: true },
   "Qwen/Qwen3.8-27B": { grounding: "box", width: 1024, extraBody: { chat_template_kwargs: { enable_thinking: false } }, structuredOutput: true },

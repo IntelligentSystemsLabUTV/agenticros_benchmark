@@ -2,7 +2,7 @@
 
 # Project-specific shell functions and commands.
 #
-# Roberto Masocco <r.masocco@dotxautomation.com>
+# [author redacted for review]
 #
 # March 9, 2026
 
@@ -25,8 +25,8 @@
 
 # shellcheck disable=SC1090
 
-# AgenticROS helpers. The source stays in a Git submodule while its ROS
-# packages are built as part of the main DUA workspace through src/agenticros.
+# AgenticROS helpers. The source is in tools/agenticros; its ROS packages are
+# built as part of the main workspace through src/agenticros.
 agenticros_setup() {
   bash /home/neo/workspace/bin/setup_agenticros.sh "$@"
 }
@@ -54,11 +54,11 @@ agenticros() {
   /home/neo/workspace/tools/agenticros/agenticros "$@"
 }
 
-# ROS 2 CLI on the real DottorCane from this machine: rmw_zenoh_cpp as a client
-# of the robot's zenoh router. Usage: dottorcane_zenoh <robot host or IP>
-dottorcane_zenoh() {
+# ROS 2 CLI on the real Go2Robot from this machine: rmw_zenoh_cpp as a client
+# of the robot's zenoh router. Usage: go2robot_zenoh <robot host or IP>
+go2robot_zenoh() {
   if [[ $# -ne 1 ]]; then
-    echo >&2 "Usage: dottorcane_zenoh <robot host or IP>"
+    echo >&2 "Usage: go2robot_zenoh <robot host or IP>"
     return 1
   fi
   export RMW_IMPLEMENTATION=rmw_zenoh_cpp
@@ -72,11 +72,11 @@ sim_zenoh() {
   unset ZENOH_CONFIG_OVERRIDE
 }
 
-# go2_control accepts cmd_vel only after the arm action; run dottorcane_zenoh first.
-dottorcane_arm() {
-  ros2 action send_goal -f /dottorcane/go2_control/arm dua_hardware_interfaces/action/Arm "{}"
+# go2_control accepts cmd_vel only after the arm action; run go2robot_zenoh first.
+go2robot_arm() {
+  ros2 action send_goal -f /go2robot/go2_control/arm dua_hardware_interfaces/action/Arm "{}"
 }
 
-dottorcane_disarm() {
-  ros2 action send_goal -f /dottorcane/go2_control/disarm dua_hardware_interfaces/action/Disarm "{}"
+go2robot_disarm() {
+  ros2 action send_goal -f /go2robot/go2_control/disarm dua_hardware_interfaces/action/Disarm "{}"
 }
