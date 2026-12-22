@@ -12,8 +12,6 @@
 
 **Physical AI Agents for ROS Robots**
 
-![AgenticROS works diagram](docs/images/works.png)
-
 [![Watch the AgenticROS intro on YouTube](https://img.youtube.com/vi/_fbWhYcPj0M/maxresdefault.jpg)](https://www.youtube.com/watch?v=_fbWhYcPj0M)
 
 > ▶ [Watch the AgenticROS intro on YouTube](https://www.youtube.com/watch?v=_fbWhYcPj0M)
@@ -22,7 +20,7 @@ AgenticROS turns ROS 2 robots into agent-native machines. Speak, type, or messag
 
 With AgenticROS, your robot can describe what it sees, follow intent ("go check the front door"), run skills you author, and respond to natural language across the agent platforms you already use. **One ROS 2 workspace, one config, many agents.**
 
-**Building a robot from parts?** Start with the **[hardware getting started guide](docs/hardware.md)** — reference BOM (Jetson or Pi / RADXA / LattePanda / x86+Arduino), L298N GPIO wiring for `/cmd_vel` and `/odom`, RealSense, then OpenClaw and other agents.
+**Building a robot from parts?** Start with the **[hardware getting started guide](https://github.com/agenticros/agenticros/blob/main/docs/hardware.md)** — reference BOM (Jetson or Pi / RADXA / LattePanda / x86+Arduino), L298N GPIO wiring for `/cmd_vel` and `/odom`, RealSense, then OpenClaw and other agents.
 
 ## Supported AI Agent platforms
 
@@ -56,11 +54,9 @@ Then chat in OpenClaw web UI or Hermes: *"List ROS topics"*, *"drive forward slo
 | **Hermes + Ollama** | Terminal agent with any Ollama model |
 | **NemoClaw + Ollama** | Sandboxed Jetson / edge |
 
-**Full setup, model picks, multimodal catalog patches, describer, Follow Me VLM, and troubleshooting:** **[docs/local-vlm.md](docs/local-vlm.md)**
+**Full setup, model picks, multimodal catalog patches, describer, Follow Me VLM, and troubleshooting:** **[docs/local-vlm.md](https://github.com/agenticros/agenticros/blob/main/docs/local-vlm.md)**
 
 ## Architecture
-
-![AgenticROS system flow: chat and Jarvis voice → agent platforms → AgenticROS tools, missions, transports, and skills → ROS robot sensing and actuation](docs/images/agenticros-architecture.png)
 
 - **Core** (`packages/core`): Platform-agnostic ROS2 transport (Zenoh, rosbridge, local DDS, WebRTC), capability/mission runtime, shared memory, config schema, and types. No dependency on any specific AI platform.
 - **Adapters**: OpenClaw plugin (`packages/agenticros`, including NemoClaw); MCP server (`packages/agenticros-claude-code`) for **Claude Code / Desktop / Dispatch**, **Codex CLI**, and **Hermes Agent**; Gemini CLI (`packages/agenticros-gemini`) via function calling. See [packages/agenticros-claude-code/README.md](packages/agenticros-claude-code/README.md).
@@ -127,9 +123,9 @@ On the ROS side, every robot publishes a 1 Hz heartbeat on `<ns>/agenticros/robo
 
 `mission_cancel({ mission_id })` flips an in-process cancellation token; the runner stops at the next step boundary and marks remaining steps `cancelled`. When the [shared memory backend](#memory-optional) is on, every step is also written to `mission:<id>` in long-term memory, tagged with `step:<status>` and `capability:<id>`. A different agent — different process, different vendor — can `memory_recall` later and reconstruct exactly what happened, so two agents can collaborate on or hand off a mission.
 
-**How-to:** step-by-step fleet setup, declarative plans, NL goals, cancel, and handoff — **[docs/missions.md](docs/missions.md)**. Runnable walkthrough: **[examples/find-and-approach/README.md](examples/find-and-approach/README.md)**.
+**How-to:** step-by-step fleet setup, declarative plans, NL goals, cancel, and handoff — **[docs/missions.md](https://github.com/agenticros/agenticros/blob/main/docs/missions.md)**. Runnable walkthrough: **[examples/find-and-approach/README.md](https://github.com/agenticros/agenticros/blob/main/examples/find-and-approach/README.md)**.
 
-Full architecture + design trade-offs: **[docs/strategy-ai-agents-plus-ros.md](docs/strategy-ai-agents-plus-ros.md)**.
+Full architecture + design trade-offs: **[docs/strategy-ai-agents-plus-ros.md](https://github.com/agenticros/agenticros/blob/main/docs/strategy-ai-agents-plus-ros.md)**.
 
 ## Repository layout
 
@@ -137,12 +133,9 @@ Full architecture + design trade-offs: **[docs/strategy-ai-agents-plus-ros.md](d
 - `**packages/agenticros**` — OpenClaw plugin: tools, commands, config page, teleop routes.
 - `**packages/agenticros-claude-code**` — MCP server for Claude Code + Claude desktop / Dispatch (tools only; no config UI).
 - `**packages/agenticros-gemini**` — Gemini CLI (function calling; no MCP).
-- `**packages/robot-eyes**` — On-robot face display (`agenticros eyes`): animated eyes follow `cmd_vel` turns; when idle, follow a person in the RealSense camera if YOLO is already installed. Optional WASD. See [docs/eyes.md](docs/eyes.md).
+- `**packages/robot-eyes**` — On-robot face display (`agenticros eyes`): animated eyes follow `cmd_vel` turns; when idle, follow a person in the RealSense camera if YOLO is already installed. Optional WASD. See [docs/eyes.md](https://github.com/agenticros/agenticros/blob/main/docs/eyes.md).
 - `**ros2_ws/**` — ROS2 workspace: `agenticros_msgs`, `agenticros_bringup` (Gazebo + RViz + rosbridge launches), `agenticros_discovery`, `agenticros_agent`, `agenticros_follow_me`.
-- `**docs/**` — Architecture, **[hardware getting started](docs/hardware.md)**, skills, robot setup, Zenoh (`npx zenoh-fleet` for Mode D fleets), teleop, eyes, **[local VLM / Ollama](docs/local-vlm.md)**.
 - `**scripts/**` — Workspace setup, gateway plugin config, run demos.
-- `**docker/**` — Docker Compose and Dockerfiles for ROS2 + plugin images.
-- `**examples/**` — Example projects.
 
 ## Install
 
@@ -155,7 +148,7 @@ npx agenticros
 ```
 
 That's it. Run it on any machine with **Node ≥ 20**, no `git clone` required.
-If you are still wiring motors and a camera, do that first: **[docs/hardware.md](docs/hardware.md)**.
+If you are still wiring motors and a camera, do that first: **[docs/hardware.md](https://github.com/agenticros/agenticros/blob/main/docs/hardware.md)**.
 The first run launches the interactive menu:
 
 ```text
@@ -243,16 +236,16 @@ For the OpenClaw plugin specifically, point the gateway at this repo's
 `node scripts/setup-openclaw-local.cjs` then restart the gateway. Older gateways
 needing token auth: run `node scripts/agenticros-proxy.cjs 18790` and open
 [http://127.0.0.1:18790/plugins/agenticros/](http://127.0.0.1:18790/plugins/agenticros/).
-See **[docs/openclaw-releases-and-plugin-routes.md](docs/openclaw-releases-and-plugin-routes.md)**
-and **[docs/teleop.md](docs/teleop.md)**.
+See **[docs/openclaw-releases-and-plugin-routes.md](https://github.com/agenticros/agenticros/blob/main/docs/openclaw-releases-and-plugin-routes.md)**
+and **[docs/teleop.md](https://github.com/agenticros/agenticros/blob/main/docs/teleop.md)**.
 
-See **`docs/`** for robot setup, **[missions](docs/missions.md)**, skills, teleop, simulation internals, and Docker.
+See the **[AgenticROS docs](https://github.com/agenticros/agenticros/tree/main/docs)** for robot setup, **[missions](https://github.com/agenticros/agenticros/blob/main/docs/missions.md)**, skills, teleop and simulation internals.
 
 ## RViz2 and Gazebo (TurtleBot3 + rosbridge)
 
-The package `**agenticros_bringup`** provides launch files and an RViz2 config so you can run the same style of stack used in `**examples/turtlebot-chat**` and `**docker/**`: TurtleBot3 in Gazebo, `**/scan**`, `**/cmd_vel**`, and rosbridge on **port 9090** for the AgenticROS plugin.
+The package `**agenticros_bringup`** provides launch files and an RViz2 config for a TurtleBot3 stack: TurtleBot3 in Gazebo, `**/scan**`, `**/cmd_vel**`, and rosbridge on **port 9090** for the AgenticROS plugin.
 
-**Install** (Ubuntu / ROS 2 Jazzy): `sudo apt install ros-jazzy-turtlebot3-gazebo ros-jazzy-rviz2 ros-jazzy-rosbridge-suite` (or rely on the Docker image, which already includes them). `**colcon build` does not install this** — if you see `package 'turtlebot3_gazebo' not found`, run the `apt` line above, then verify with `ros2 pkg prefix turtlebot3_gazebo` after sourcing `/opt/ros/jazzy/setup.bash`.
+**Install** (Ubuntu / ROS 2 Jazzy): `sudo apt install ros-jazzy-turtlebot3-gazebo ros-jazzy-rviz2 ros-jazzy-rosbridge-suite`. `**colcon build` does not install this** — if you see `package 'turtlebot3_gazebo' not found`, run the `apt` line above, then verify with `ros2 pkg prefix turtlebot3_gazebo` after sourcing `/opt/ros/jazzy/setup.bash`.
 
 For **namespaced** `cmd_vel` (same `robot.namespace` as the plugin in OpenClaw), pass `**robot_namespace:=<id>`** to the Gazebo bringup launches, or see [agenticros_bringup README](ros2_ws/src/agenticros_bringup/README.md#namespaced-cmd_vel-agenticros-robotnamespace).
 
@@ -287,14 +280,7 @@ ros2 launch agenticros_bringup mode_a_gazebo.launch.py
 
 In the AgenticROS config UI, set **Transport mode** to **local** and **Domain ID** to the same value as `ros_domain_id` (default `0`). Then drive the robot with the usual tools (e.g. `ros2_publish` on `/cmd_vel`).
 
-**Docker** (starts Gazebo + TurtleBot3 + rosbridge — typical for **Mode B** plugin on host → `ws://localhost:9090`):
-
-```bash
-cd docker
-docker compose -f docker-compose.yml -f docker-compose.sim.yml up ros2
-```
-
-Then configure the AgenticROS plugin with `**ws://localhost:9090**` as usual. The bundled RViz config is `**turtlebot3_agenticros.rviz**` (fixed frame `**odom**`, LaserScan `**/scan**`, RobotModel from `**/robot_description**`). Adjust displays in RViz if your robot uses different topic names.
+For rosbridge, configure the AgenticROS plugin with `**ws://localhost:9090**` as usual. The bundled RViz config is `**turtlebot3_agenticros.rviz**` (fixed frame `**odom**`, LaserScan `**/scan**`, RobotModel from `**/robot_description**`). Adjust displays in RViz if your robot uses different topic names.
 
 Details: [ros2_ws/src/agenticros_bringup/README.md](ros2_ws/src/agenticros_bringup/README.md).
 
@@ -340,7 +326,7 @@ Shared MCP setup (Claude and Codex):
 
 1. **Build** (from repo root): `pnpm install && pnpm build`
 2. **AgenticROS config**: `~/.agenticros/config.json` — set `zenoh.routerEndpoint`, `robot.namespace`, `robot.cameraTopic`, etc. (see [packages/agenticros-claude-code/README.md](packages/agenticros-claude-code/README.md)).
-3. **Zenoh**: For a laptop + robots fleet, run `npx zenoh-fleet` then start the generated hub `zenohd`. Or use `scripts/zenohd-agenticros.json5` — see [docs/zenoh-agenticros.md](docs/zenoh-agenticros.md).
+3. **Zenoh**: For a laptop + robots fleet, run `npx zenoh-fleet` then start the generated hub `zenohd`. Or use `scripts/zenohd-agenticros.json5` — see [docs/zenoh-agenticros.md](https://github.com/agenticros/agenticros/blob/main/docs/zenoh-agenticros.md).
 
 Optional: override `robot.namespace` per MCP launch with env `**AGENTICROS_ROBOT_NAMESPACE`**. Prefer leaving it empty in MCP/Codex config so `agenticros mode real|sim` drives the active profile.
 
@@ -474,7 +460,7 @@ AgenticROS can give every adapter a **shared, persistent, cross-process** long-t
 
 When enabled, every adapter exposes four tools — `memory_remember`, `memory_recall`, `memory_forget`, `memory_status`. OpenClaw chats additionally get a system-context section that lists recently-remembered facts and instructs the LLM to call `memory_recall` before answering personal-context questions like *"what do I have for X?"* or *"what's my Y?"*.
 
-Memory is namespaced by `robot.namespace` so adapters talking to the same robot share the same store. See **[docs/memory.md](docs/memory.md)** for ready-to-paste recipes, cross-process verification steps, and troubleshooting. OpenClaw users can also enable it from the web config UI at `/agenticros/config` (Memory section).
+Memory is namespaced by `robot.namespace` so adapters talking to the same robot share the same store. See **[docs/memory.md](https://github.com/agenticros/agenticros/blob/main/docs/memory.md)** for ready-to-paste recipes, cross-process verification steps, and troubleshooting. OpenClaw users can also enable it from the web config UI at `/agenticros/config` (Memory section).
 
 Quickest path to try it (fully local, no API keys):
 
@@ -529,13 +515,13 @@ Per-skill behaviour lives under `config.skills.<skillId>`. See each skill's READ
 
 ### Contract & writing your own skill
 
-A skill is a Node package with an `"agenticros": { "id": "..." }` block in `package.json` and a `registerSkill(api, config, context)` export from `main`. Scaffold with `npx agenticros create-skill`, publish with `npx agenticros publish`, install with `npx agenticros skills install @agenticros/<slug>`. See **[docs/skills.md](docs/skills.md)** and **[@agenticros/followme](https://www.npmjs.com/package/@agenticros/followme)** ([marketplace](https://skills.agenticros.com/chrismatthieu/followme)).
+A skill is a Node package with an `"agenticros": { "id": "..." }` block in `package.json` and a `registerSkill(api, config, context)` export from `main`. Scaffold with `npx agenticros create-skill`, publish with `npx agenticros publish`, install with `npx agenticros skills install @agenticros/<slug>`. See **[docs/skills.md](https://github.com/agenticros/agenticros/blob/main/docs/skills.md)** and **[@agenticros/followme](https://www.npmjs.com/package/@agenticros/followme)** ([marketplace](https://skills.agenticros.com/chrismatthieu/followme)).
 
-Missions support step **`retry`**, **pause/resume**, and **mid-step cancel** for interruptible capabilities — see **[docs/missions.md](docs/missions.md)**.
+Missions support step **`retry`**, **pause/resume**, and **mid-step cancel** for interruptible capabilities — see **[docs/missions.md](https://github.com/agenticros/agenticros/blob/main/docs/missions.md)**.
 
 ## Strategy & vision
 
-Where AgenticROS is going next — beyond the shared mission language above, the roadmap covers turning capability manifests into agent cards on the wire (WebRTC / A2A so a robot can register itself as an agent in a mesh), an LLM-backed planner behind the existing `compileGoalToMission` contract, the `skills.agenticros.com` marketplace with declarative auto-fetch and in-agent installs, spatial memory, and cross-vendor agent collaboration via ACP / A2A: **[docs/strategy-ai-agents-plus-ros.md](docs/strategy-ai-agents-plus-ros.md)**.
+Where AgenticROS is going next — beyond the shared mission language above, the roadmap covers turning capability manifests into agent cards on the wire (WebRTC / A2A so a robot can register itself as an agent in a mesh), an LLM-backed planner behind the existing `compileGoalToMission` contract, the `skills.agenticros.com` marketplace with declarative auto-fetch and in-agent installs, spatial memory, and cross-vendor agent collaboration via ACP / A2A: **[docs/strategy-ai-agents-plus-ros.md](https://github.com/agenticros/agenticros/blob/main/docs/strategy-ai-agents-plus-ros.md)**.
 
 ## License
 

@@ -130,13 +130,13 @@ Safety limits from config (max linear/angular velocity) are applied before `ros2
 
 ### Optional: shared memory across agents
 
-The four `memory_*` tools are only exposed to Gemini when memory is **enabled** in `~/.agenticros/config.json`. Once enabled, the underlying store (`~/.mem0/vector_store.db` for the mem0 backend) is shared across every adapter for the same robot — so a fact remembered from Claude Desktop is immediately recall-able from Gemini, and vice versa. Memory tools work even when zenohd is not running. See [`docs/memory.md`](../../docs/memory.md) for setup recipes and troubleshooting.
+The four `memory_*` tools are only exposed to Gemini when memory is **enabled** in `~/.agenticros/config.json`. Once enabled, the underlying store (`~/.mem0/vector_store.db` for the mem0 backend) is shared across every adapter for the same robot — so a fact remembered from Claude Desktop is immediately recall-able from Gemini, and vice versa. Memory tools work even when zenohd is not running. See [`docs/memory.md`](https://github.com/agenticros/agenticros/blob/main/docs/memory.md) for setup recipes and troubleshooting.
 
 ## Zenoh / transport
 
 The CLI connects to ROS2 via the same core transport as the other adapters. For Zenoh:
 
-1. Start **zenohd** with the remote-api plugin (e.g. port 10000): see `scripts/zenohd-agenticros.json5` or [docs/zenoh-agenticros.md](../../docs/zenoh-agenticros.md).
+1. Start **zenohd** with the remote-api plugin (e.g. port 10000): see `scripts/zenohd-agenticros.json5` or [docs/zenoh-agenticros.md](https://github.com/agenticros/agenticros/blob/main/docs/zenoh-agenticros.md).
 2. Set `zenoh.routerEndpoint` in config (e.g. `ws://localhost:10000`).
 3. Run the Gemini CLI; it will connect at startup and use the tools in a loop until the model returns a final text answer.
 

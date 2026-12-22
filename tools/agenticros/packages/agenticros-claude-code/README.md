@@ -4,7 +4,7 @@ MCP (Model Context Protocol) server that exposes AgenticROS ROS2 tools to **Clau
 
 This adapter does **not** provide the config or teleop web UI; use the [OpenClaw plugin](../../packages/agenticros) for that, or run the gateway for the browser-based teleop page.
 
-**Local models (no cloud API):** Claude and Codex still use cloud LLMs. For **fully local** VLM inference with Ollama, use the [OpenClaw plugin](../../packages/agenticros) or Hermes Agent — see **[docs/local-vlm.md](../../docs/local-vlm.md)**.
+**Local models (no cloud API):** Claude and Codex still use cloud LLMs. For **fully local** VLM inference with Ollama, use the [OpenClaw plugin](../../packages/agenticros) or Hermes Agent — see **[docs/local-vlm.md](https://github.com/agenticros/agenticros/blob/main/docs/local-vlm.md)**.
 
 ## Prerequisites
 
@@ -243,7 +243,7 @@ Safety limits (max linear/angular velocity) from config are applied before `ros2
 
 ### Optional: shared memory across agents
 
-The four `memory_*` tools only show up in `tools/list` when memory is **enabled** in `~/.agenticros/config.json`. Once enabled, anything you remember from Claude Code (or Claude Desktop) is immediately recall-able from OpenClaw chat and the Gemini CLI for the same robot — the underlying store lives at `~/.mem0/vector_store.db` and is shared across processes. Memory tools work even when zenohd is not running (they never touch the ROS transport). See [`docs/memory.md`](../../docs/memory.md) at the repo root for setup recipes and troubleshooting.
+The four `memory_*` tools only show up in `tools/list` when memory is **enabled** in `~/.agenticros/config.json`. Once enabled, anything you remember from Claude Code (or Claude Desktop) is immediately recall-able from OpenClaw chat and the Gemini CLI for the same robot — the underlying store lives at `~/.mem0/vector_store.db` and is shared across processes. Memory tools work even when zenohd is not running (they never touch the ROS transport). See [`docs/memory.md`](https://github.com/agenticros/agenticros/blob/main/docs/memory.md) at the repo root for setup recipes and troubleshooting.
 
 ### “You’re denying the tool call” / robot doesn’t move
 
@@ -279,7 +279,7 @@ The MCP server talks to Zenoh over **WebSocket** (e.g. `ws://localhost:10000`). 
    You should see `zenohd` (or the process that runs the plugin). If nothing is listening, the plugin did not load — install `zenoh-plugin-remote-api` (e.g. `brew install zenoh-plugin-remote-api` with the eclipse-zenoh tap) and ensure the config’s `plugins_loading.search_dirs` includes the directory that has `libzenoh_plugin_remote_api.*`.
 
 3. **Version match:**  
-   zenoh-ts (npm) and zenoh-plugin-remote-api (zenohd) should be compatible. Check `zenohd --version` and `@eclipse-zenoh/zenoh-ts` version in `packages/core/package.json`; if one is much newer, try aligning versions (see [docs/zenoh-agenticros.md](../../docs/zenoh-agenticros.md)).
+   zenoh-ts (npm) and zenoh-plugin-remote-api (zenohd) should be compatible. Check `zenohd --version` and `@eclipse-zenoh/zenoh-ts` version in `packages/core/package.json`; if one is much newer, try aligning versions (see [docs/zenoh-agenticros.md](https://github.com/agenticros/agenticros/blob/main/docs/zenoh-agenticros.md)).
 
 4. **Restart order:**  
    Start zenohd first, confirm port 10000, then start (or restart) Claude Code so the MCP server connects to an already-running router.
@@ -291,7 +291,7 @@ The MCP server talks to Zenoh over **WebSocket** (e.g. `ws://localhost:10000`). 
  When you trigger a move, the first terminal should show `[AgenticROS] Zenoh publish: key=...` for each publish. If you see that but the robot still doesn’t move, the issue is downstream (bridge allow list, robot topic, or network).
 3. **Confirm key/topic** — The server publishes to the Zenoh key derived from the topic (e.g. `3946b404-c33e-4aa3-9a8d-16deb1c5c593/cmd_vel` for topic `/3946b404-c33e-4aa3-9a8d-16deb1c5c593/cmd_vel`). Your zenoh-bridge-ros2dds `subscribers` allow list must match that key (e.g. `.+/cmd_vel` or the exact key).
 
-**z_sub shows "invalid utf-8"?** We publish binary CDR; z_sub is trying to display it as text. The payload is correct. If z_sub shows `Received PUT (.../cmd_vel: ...)`, the MCP server and zenohd are fine; if the robot still does not move, the issue is the **bridge or the ROS2 topic on the robot** — see [docs/robot-not-receiving-cmd-vel.md](../../docs/robot-not-receiving-cmd-vel.md).
+**z_sub shows "invalid utf-8"?** We publish binary CDR; z_sub is trying to display it as text. The payload is correct. If z_sub shows `Received PUT (.../cmd_vel: ...)`, the MCP server and zenohd are fine; if the robot still does not move, the issue is the **bridge or the ROS2 topic on the robot** — see [docs/robot-not-receiving-cmd-vel.md](https://github.com/agenticros/agenticros/blob/main/docs/robot-not-receiving-cmd-vel.md).
 
 ### Robot not moving (cmd_vel not received)
 
@@ -349,4 +349,4 @@ If `ros2_publish` runs but the robot doesn’t move:
 
 ## Skills
 
-Skill packages (e.g. `@agenticros/followme`, `@agenticros/find`, `@agenticros/navigate-to`) extend the capability registry with new verbs like `follow_person`, `find_object`, and `navigate_to`. The MCP server reads each skill's `package.json` `agenticros` block (`id`, `capabilities[]`) at startup and surfaces those verbs through `ros2_list_capabilities` and `run_mission` — no per-skill MCP tool needed. To register a skill for this adapter, install it with `agenticros skills install @agenticros/<slug>` (or `chrismatthieu/<skill-id>` from the marketplace), or add its path under `skillPaths[]` in `~/.agenticros/config.json` (or use the `agenticros skills add <path>` CLI). See [docs/skills.md](../../docs/skills.md) for the full skill contract.
+Skill packages (e.g. `@agenticros/followme`, `@agenticros/find`, `@agenticros/navigate-to`) extend the capability registry with new verbs like `follow_person`, `find_object`, and `navigate_to`. The MCP server reads each skill's `package.json` `agenticros` block (`id`, `capabilities[]`) at startup and surfaces those verbs through `ros2_list_capabilities` and `run_mission` — no per-skill MCP tool needed. To register a skill for this adapter, install it with `agenticros skills install @agenticros/<slug>` (or `chrismatthieu/<skill-id>` from the marketplace), or add its path under `skillPaths[]` in `~/.agenticros/config.json` (or use the `agenticros skills add <path>` CLI). See [docs/skills.md](https://github.com/agenticros/agenticros/blob/main/docs/skills.md) for the full skill contract.
