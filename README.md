@@ -39,11 +39,11 @@ Install the following from their official instructions:
 - [spark-fast-lio](https://github.com/MIT-SPARK/spark-fast-lio) (real robot only)
 - [Node.js](https://nodejs.org/) 20 or later and [pnpm](https://pnpm.io/installation) 9
 
-This repository is a ROS 2 workspace. Clone it and build:
+This repository is a ROS 2 workspace. Clone it, or download and extract the zip file of the anonymous copy, and build from its root folder (`~/workspace` below):
 
 ```bash
-git clone <this repository> ~/workspace && cd ~/workspace
-./bin/setup_agenticros.sh         # builds the ROS 2 workspace and AgenticROS
+cd ~/workspace
+bash bin/setup_agenticros.sh      # builds the ROS 2 workspace and AgenticROS
 ./scripts/evaluation_scripts_review/fetch_house_world.sh    # simulation only: house models (about 105 MB)
 cp .env.example .env              # then set NEBIUS_API_KEY
 ```

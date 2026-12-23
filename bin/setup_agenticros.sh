@@ -17,6 +17,15 @@ if [[ ! -f "$AGENTICROS_ROOT/package.json" ]]; then
   exit 1
 fi
 
+# A copy downloaded as a zip file may turn the link into a text file and drop the
+# executable permissions: restore both.
+if [[ ! -L "$ROS_SOURCE_LINK" && ! -d "$ROS_SOURCE_LINK" ]]; then
+  rm -f "$ROS_SOURCE_LINK"
+  ln -s "$EXPECTED_ROS_SOURCE" "$ROS_SOURCE_LINK"
+fi
+chmod +x "$WORKSPACE_ROOT"/bin/*.sh "$WORKSPACE_ROOT"/scripts/evaluation_scripts_review/*.sh
+find "$WORKSPACE_ROOT"/src/go2_*/scripts -name '*.py' -exec chmod +x {} +
+
 if [[ ! -L "$ROS_SOURCE_LINK" ]] || [[ "$(readlink "$ROS_SOURCE_LINK")" != "$EXPECTED_ROS_SOURCE" ]]; then
   echo >&2 "Expected $ROS_SOURCE_LINK -> $EXPECTED_ROS_SOURCE"
   exit 1
