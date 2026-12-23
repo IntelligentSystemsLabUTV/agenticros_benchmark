@@ -134,7 +134,7 @@ def real_robot_sdf(src, gt_depth=False):
         <gz_frame_id>{REAL_CAMERA_FRAME}</gz_frame_id>
       </sensor>"""))
     # Mid-360: 360 deg horizontally, -7..52 deg vertically, 0.1-40 m, 10 Hz
-    # (~115k points/s here, 200k on the real one; non-repetitive pattern not modelled).
+    # (~115k points/s here, 200k on the real one; non-repetitive pattern not modeled).
     base.append(ET.fromstring(f"""
       <sensor name='livox_mid360' type='gpu_lidar'>
         <pose>{pose_text(*REAL_LIDAR_POSE)}</pose>

@@ -22,7 +22,7 @@ export interface TargetObservation {
    */
   localization?: "box" | "column";
   confidence?: number;
-  /** Horizontal angle to the target centre in degrees; positive = left of the optical axis. */
+  /** Horizontal angle to the target center in degrees; positive = left of the optical axis. */
   bearing_deg?: number;
   bbox?: BBoxNorm;
   /** Target bbox height as a fraction of the image height. */
@@ -83,7 +83,7 @@ export interface PolicyLimits {
   unknownTargetAdvanceM: number;
   /** Bbox height fraction treated as "close" when no depth is available. */
   closeHeightFrac: number;
-  /** Bearing above which the target must be centred before advancing. */
+  /** Bearing above which the target must be centered before advancing. */
   alignToleranceDeg: number;
   /** The target must be within this bearing for the goal to count as reached. */
   arriveBearingDeg: number;
@@ -122,7 +122,7 @@ export const DEFAULT_LIMITS: PolicyLimits = {
   alignToleranceDeg: 12,
   arriveBearingDeg: 30,
   // The camera sees ~110 deg and the vision model finds targets at the image edges as well as
-  // in the centre (87% at 45-55 deg off-axis in simulation): quarter turns cover every direction
+  // in the center (87% at 45-55 deg off-axis in simulation): quarter turns cover every direction
   // within 45 deg of some view, and a full search turn takes 5 rotations instead of 9.
   searchStepDeg: 90,
   exploreStepM: 2.5,
@@ -603,7 +603,7 @@ export function planIntent(intent: Intent, obs: Observation, limits: PolicyLimit
     }
     case "face_target": {
       if (!t) return { ok: false, reason: "the target is not visible; use search" };
-      // Within the alignment tolerance approach_target walks straight on: re-centring by a few
+      // Within the alignment tolerance approach_target walks straight on: re-centering by a few
       // degrees only costs a step, and a small far target can be missed in the next frame
       // (in simulation a bed at 7.4 m was faced twice by 5 deg, then lost).
       if (Math.abs(bearing) <= limits.alignToleranceDeg) {

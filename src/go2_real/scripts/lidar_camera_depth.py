@@ -5,7 +5,7 @@ The real Go2Robot has no depth camera: the agent's ros2_depth_distance (distance
 inside the target box) and ros2_depth_corridor (nearest obstacle in front of the
 body) read a 32FC1 image instead. This node projects the last `window` seconds of
 lidar points into the rectified front camera and publishes, per pixel, the nearest
-z-depth (metres, NaN where no point fell).
+z-depth (meters, NaN where no point fell).
 
 The output is aligned with the camera image by image fractions, which is how the
 agent maps a bounding box onto the depth image: pixel (u, v) of the camera lands on
@@ -16,7 +16,7 @@ Go2 camera has fx != fy, so the image is not 16:9.
 The floor is removed before the projection: a point less than floor_height above
 the floor (heights in odom_frame, gravity-aligned by the EKF, from the standing
 base height) is not an obstacle. ros2_depth_corridor rejects the floor on its own
-from an assumed camera height for a level camera; a few centimetres of error in
+from an assumed camera height for a level camera; a few centimeters of error in
 either turned the whole floor near the robot into an obstacle at ~0.35 m.
 
 Points are kept for `window` seconds in odom_frame and reprojected from the camera
@@ -90,7 +90,7 @@ class LidarCameraDepth(Node):
         # Points lower than this above the floor are floor (0: keep them).
         self.floor_height = p('floor_height', 0.06).value
         # Camera without a calibration (no camera_info): ideal pinhole with this
-        # horizontal field of view, centred, square pixels, frame camera_frame.
+        # horizontal field of view, centered, square pixels, frame camera_frame.
         hfov = p('hfov_deg', 0.0).value
         image_width = int(p('image_width', 1280).value)
         image_height = int(p('image_height', 720).value)

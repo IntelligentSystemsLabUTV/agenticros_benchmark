@@ -237,7 +237,7 @@ collision_monitor:
     source_timeout: 1.0
     base_shift_correction: true
     stop_pub_timeout: 2.0
-    # Last line of defence: stop when the scan sees something right at the body.
+    # Last line of defense: stop when the scan sees something right at the body.
     polygons: [StopZone]
     StopZone:
       type: polygon

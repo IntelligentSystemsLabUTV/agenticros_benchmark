@@ -15,9 +15,9 @@ import type { PersonDetection, PersonDetector } from "./detector.js";
 export interface TiledDetectionOptions {
   /** Square tile side in source pixels (default: 25% of the frame width, min 320). */
   tileSize?: number;
-  /** Fraction of the tile side shared by neighbouring tiles (default 0.25). */
+  /** Fraction of the tile side shared by neighboring tiles (default 0.25). */
   overlap?: number;
-  /** Vertical centre of the tile band as a fraction of image height (default 0.5). */
+  /** Vertical center of the tile band as a fraction of image height (default 0.5). */
   bandCenter?: number;
   /** IoU above which overlapping detections are merged (default 0.4). */
   iouThreshold?: number;
@@ -67,7 +67,7 @@ export async function detectClassTiled(
   const origins = tile < width ? tileOrigins(width, tile, stride) : [];
 
   // A box touching a tile edge that lies inside the frame is a truncated view of a
-  // larger object (wrong centre and size): the full-frame pass or a neighbouring
+  // larger object (wrong center and size): the full-frame pass or a neighboring
   // tile sees it whole, so drop it.
   const EDGE_PX = 2;
   for (const left of origins) {

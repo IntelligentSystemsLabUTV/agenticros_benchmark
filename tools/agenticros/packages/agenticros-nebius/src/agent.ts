@@ -97,7 +97,7 @@ const SAME_VIEW_DEG = 30;
 /** A view within this angle of an explored heading is shown as explored. */
 const EXPLORED_VIEW_DEG = 45;
 
-/** Inner part of a detection box: mostly target pixels, not background or neighbours at the edges. */
+/** Inner part of a detection box: mostly target pixels, not background or neighbors at the edges. */
 function innerBox(b: BBoxNorm): BBoxNorm {
   const w = b.x_max - b.x_min;
   const h = b.y_max - b.y_min;

@@ -41,7 +41,7 @@ export type PerceptionMode = "yolo" | "vlm";
 export interface TargetSpec {
   description: string;
   cocoClass: string | null;
-  /** Visual attributes YOLO cannot check (e.g. colour); verified once with the vision model. */
+  /** Visual attributes YOLO cannot check (e.g. color); verified once with the vision model. */
   attributes: string[];
 }
 
@@ -112,7 +112,7 @@ const EXPLORE_SCHEMA = {
   additionalProperties: false,
 };
 
-/** The views of a turn in one JPEG, two per row, each labelled with its number and heading. */
+/** The views of a turn in one JPEG, two per row, each labeled with its number and heading. */
 async function turnMosaic(views: TurnView[]): Promise<string> {
   const cols = 2;
   const rows = Math.ceil(views.length / cols);
@@ -279,7 +279,7 @@ export class Perception {
 
   /**
    * Vision-model check on a crop of a YOLO detection: attributes YOLO cannot see
-   * (colour, material...) and, for low-confidence detections, the object class itself.
+   * (color, material...) and, for low-confidence detections, the object class itself.
    * In simulation YOLO often reports rendered furniture as the wrong class (a white sofa as a bed).
    */
   async verifyCandidate(image: Buffer, candidate: TargetObservation, target: TargetSpec, candidates: number, force = false): Promise<boolean> {

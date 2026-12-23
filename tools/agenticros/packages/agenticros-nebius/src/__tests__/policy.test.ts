@@ -34,7 +34,7 @@ const visibleAt = (bearing: number, distance: number | null): Observation =>
     front_clearance_m: 5,
   });
 
-test("bearing is zero at the image centre and positive to the left", () => {
+test("bearing is zero at the image center and positive to the left", () => {
   assert.equal(bearingFromImageX(0.5, 110), 0);
   assert.ok(bearingFromImageX(0.2, 110) > 0);
   assert.ok(bearingFromImageX(0.8, 110) < 0);
@@ -516,7 +516,7 @@ test("a target already within the alignment tolerance is approached, not re-face
   assert.ok(!face.ok && face.reason.includes("approach_target"));
   const walk = planIntent({ kind: "approach_target" }, far, LIMITS, s);
   assert.ok(walk.ok && walk.action.kind === "advance" && walk.action.meters === 1);
-  // Farther off-centre, facing it is still the way to look again.
+  // Farther off-center, facing it is still the way to look again.
   assert.deepEqual(planIntent({ kind: "face_target" }, sightedAt(30, 4, 0.1), LIMITS, s), { ok: true, action: { kind: "rotate", degrees: 30 } });
 });
 

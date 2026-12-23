@@ -1,7 +1,7 @@
 /**
  * Thin wrappers around the AgenticROS MCP tools used by the goal loop.
  * Every robot interaction goes through AgenticROS, so its safety limits and
- * timed-stop behaviour always apply.
+ * timed-stop behavior always apply.
  */
 
 import type { Client } from "@modelcontextprotocol/sdk/client/index.js";
@@ -219,7 +219,7 @@ export class RobotTools {
   }
 
   /**
-   * One Nav2 behavior goal (ros2_action_goal, cancelled by ros2_estop). A failure (collision ahead,
+   * One Nav2 behavior goal (ros2_action_goal, canceled by ros2_estop). A failure (collision ahead,
    * timeout) is logged, not thrown: the robot stopped where it was and the next observation, with
    * the IMU heading, sees how far it got.
    */

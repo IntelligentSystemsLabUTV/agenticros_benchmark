@@ -125,6 +125,6 @@ pnpm install --frozen-lockfile && pnpm build
 pnpm --filter @agenticros/nebius test
 ```
 
-## Licence
+## License
 
-Apache License 2.0, see [LICENSE](LICENSE). Third-party code keeps its own licence: the CHAMP packages in `src/champ*` are BSD-3-Clause and [AgenticROS](https://github.com/agenticros/agenticros) is Apache-2.0. The house is a port of the AWS RoboMaker Small House World, downloaded by the script and not included here.
+Apache License 2.0, see [LICENSE](LICENSE). Third-party code keeps its own license: the CHAMP packages in `src/champ*` are BSD-3-Clause and [AgenticROS](https://github.com/agenticros/agenticros) is Apache-2.0. The house is a port of the AWS RoboMaker Small House World, downloaded by the script and not included here.

@@ -159,7 +159,7 @@ def pick_frontier(
 
     Frontiers closer than min_distance_m to the robot are skipped: with a lidar
     that leaves unknown cells around the robot (blind spots, a tilted Mid-360
-    looking up behind the body) the nearest frontier is a few decimetres away
+    looking up behind the body) the nearest frontier is a few decimeters away
     and the trip explores nothing.
     """
 

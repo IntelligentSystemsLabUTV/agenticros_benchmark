@@ -101,7 +101,7 @@ class LidarObstacleScan(Node):
         # a blocking lookup would stall the /tf callbacks it waits for (measured in
         # simulation: one scan every few seconds instead of 10 Hz). A transform that is
         # not there yet at the cloud stamp falls back to the latest one, at most one
-        # EKF period older (millimetres at the agent's speeds).
+        # EKF period older (millimeters at the agent's speeds).
         for when in (stamp, Time()):
             try:
                 return transform_matrix(self.tf_buffer.lookup_transform(target, source, when))

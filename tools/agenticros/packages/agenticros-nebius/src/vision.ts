@@ -21,7 +21,7 @@ export interface VisionProfile {
   width: number;
   /** Provider-specific body fields, e.g. disabling reasoning (Kimi thinks by default). */
   extraBody: Record<string, unknown>;
-  /** The endpoint honours response_format json_schema for this model. */
+  /** The endpoint honors response_format json_schema for this model. */
   structuredOutput: boolean;
 }
 
