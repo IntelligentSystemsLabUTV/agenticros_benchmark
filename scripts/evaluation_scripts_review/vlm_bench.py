@@ -18,17 +18,17 @@ from PIL import Image
 
 from nebius_common import HERE, NO_THINK, bearing_from_x, box_reply_schema, chat, client, describe_box_messages, jpeg_data_url, normalize_box, parse_json_object
 
-# RAP_BENCH selects the data set: "bench" (simulation, default) or e.g. "bench_real" (real Go2 frames, real_gt.py)
-BENCH_NAME = os.environ.get("RAP_BENCH", "bench")
+# EVAL_BENCH selects the data set: "bench" (simulation, default) or e.g. "bench_real" (real Go2 frames, your own gt.json)
+BENCH_NAME = os.environ.get("EVAL_BENCH", "bench")
 BENCH = os.path.join(HERE, BENCH_NAME)
 FRAMES = os.path.join(BENCH, "frames")
 RESULTS = os.path.join(HERE, "results", "vlm" if BENCH_NAME == "bench" else f"vlm_{BENCH_NAME}")
-HFOV = float(os.environ.get("RAP_HFOV_DEG", 94.7))
+HFOV = float(os.environ.get("EVAL_HFOV_DEG", 94.7))
 POS_MIN_PX = 120          # visible pixels (640x360) for a target to count as visible
 TARGETS = ["refrigerator", "bed", "sofa", "television", "dining table", "chair", "wardrobe", "fitness machine", "barbell",
            "trash can", "nightstand", "desk", "front door", "shoe rack", "coffee table"]
-if os.environ.get("RAP_TARGETS"):  # real frames: the annotated categories
-    TARGETS = [t.strip() for t in os.environ["RAP_TARGETS"].split(",") if t.strip()]
+if os.environ.get("EVAL_TARGETS"):  # real frames: the annotated categories
+    TARGETS = [t.strip() for t in os.environ["EVAL_TARGETS"].split(",") if t.strip()]
 LOOKALIKE = {"bed": ["sofa"], "sofa": ["bed"], "desk": ["coffee table", "dining table"], "coffee table": ["desk", "dining table"],
              "refrigerator": ["wardrobe"], "wardrobe": ["refrigerator", "front door"], "front door": ["wardrobe"],
              "dining table": ["desk", "coffee table"], "nightstand": ["trash can"], "trash can": ["nightstand"],

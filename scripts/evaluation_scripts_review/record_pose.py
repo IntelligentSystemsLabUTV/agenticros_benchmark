@@ -11,7 +11,7 @@ from rclpy.node import Node
 
 class Rec(Node):
     def __init__(self, path):
-        super().__init__("rap_pose_recorder")
+        super().__init__("pose_recorder")
         self.f = open(path, "a")
         self.last = 0.0
         self.create_subscription(PoseStamped, "/gz/go2robot/pose", self.cb, 10)

@@ -1,4 +1,4 @@
-"""Ground truth for the Go2-camera frames (capture_go2.py), as gt2.py for the old ZED frames.
+"""Ground truth for the Go2-camera frames (capture_go2.py).
 
 Each object's visual mesh is rasterized into the ground-truth depth image (640x360, same
 pose and HFOV as the front camera) and compared with the scene depth pixel by pixel, so

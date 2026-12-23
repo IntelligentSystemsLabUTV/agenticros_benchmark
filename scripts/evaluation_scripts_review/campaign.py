@@ -1,7 +1,7 @@
-"""Closed-loop simulation campaign (run inside the container).
+"""Closed-loop simulation campaign.
 
   python3 campaign.py <plan.json> [--only <config>]
-plan.json: {"tasks": [...], "configs": [...], "reps": N}. Each trial: fresh sim at the start pose,
+plan.json: {"tasks": [...], "configs": [...], "reps": N}, see plans/example.json. Each trial: fresh sim at the start pose,
 Nav2, ground-truth pose recorder, agent with the config's environment, evaluation of the final
 pose against the target's meshes. Results: results/closed_loop/trials.jsonl and one directory
 per trial with the agent's JSONL log, stderr, answer and pose track.
@@ -118,13 +118,6 @@ def run_trial(task, cfg, rep, trial_dir):
         env["GO2_AGENTICROS_CONFIG"] = os.path.join(WS, env["GO2_AGENTICROS_CONFIG"])
     env.update({"NEBIUS_RUN_LOG": os.path.join(trial_dir, "agent.jsonl"), "NEBIUS_MAX_STEPS": str(cfg.get("max_steps", 40)),
                 "NEBIUS_MAX_SECONDS": str(cfg.get("max_seconds", 360)), "GO2_TARGET": "sim"})
-    proxy = None
-    if cfg.get("proxy_cut_s") is not None:
-        proxy = subprocess.Popen([sys.executable, os.path.join(HERE, "cut_proxy.py"), "8899"], cwd=HERE,
-                                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
-        env["NEBIUS_BASE_URL"] = "http://127.0.0.1:8899/v1/"
-        time.sleep(2)
-    events_wall = {}
     started = time.time()
     with open(os.path.join(trial_dir, "agent.stderr"), "w") as err, open(os.path.join(trial_dir, "answer.txt"), "w") as ans:
         p = subprocess.Popen(["bash", "-c", f"source {HERE}/rosenv.sh; cd {WS}; exec ./scripts/evaluation_scripts_review/run_nebius_agent.sh \"$0\"", task["request"]],
@@ -133,12 +126,6 @@ def run_trial(task, cfg, rep, trial_dir):
         deadline = started + cfg.get("max_seconds", 360) + 120
         while p.poll() is None:
             now = time.time()
-            if proxy is not None and "cut" not in events_wall and now - started >= cfg["proxy_cut_s"]:
-                os.killpg(proxy.pid, signal.SIGKILL)
-                events_wall["cut"] = time.time()
-            if cfg.get("sigint_s") is not None and "sigint" not in events_wall and now - started >= cfg["sigint_s"]:
-                os.killpg(p.pid, signal.SIGINT)  # like Ctrl-C in the terminal: agent and MCP server
-                events_wall["sigint"] = time.time()
             if now > deadline:
                 os.killpg(p.pid, signal.SIGINT)
                 time.sleep(5)
@@ -146,8 +133,6 @@ def run_trial(task, cfg, rep, trial_dir):
                 killed = True
                 break
             time.sleep(0.2)
-    if proxy is not None and proxy.poll() is None:
-        os.killpg(proxy.pid, signal.SIGKILL)
     wall = time.time() - started
     time.sleep(2)
     rtf_end = rtf()
@@ -171,19 +156,7 @@ def run_trial(task, cfg, rep, trial_dir):
     declared = bool(fin and fin.get("success"))
     verified = bool(final and final["distance_m"] <= STOP_M + TOL_M and abs(final["bearing_deg"]) <= FACING_DEG)
     tok = lambda calls, i: int(sum((c.get("usage") or [0, 0, 0])[i] for c in calls))
-    after = {}
-    for name, tw in events_wall.items():
-        # motion after the event, from the ground-truth track
-        post = [s for s in track if s["wall"] >= tw]
-        pre = [s for s in track if s["wall"] < tw][-3:]
-        if post and pre:
-            v0 = math.hypot(pre[-1]["x"] - pre[0]["x"], pre[-1]["y"] - pre[0]["y"]) / max(1e-3, pre[-1]["wall"] - pre[0]["wall"])
-            moving = [s for a, s in zip(post, post[1:]) if math.hypot(s["x"] - a["x"], s["y"] - a["y"]) / max(1e-3, s["wall"] - a["wall"]) > 0.05]
-            after[name] = {"t_rel_s": round(tw - started, 2), "speed_before_mps": round(v0, 3),
-                           "moved_after_m": round(path_length([pre[-1]] + post), 3),
-                           "last_motion_after_s": round(moving[-1]["wall"] - tw, 2) if moving else 0.0}
     return {
-        "events_after": after,
         "declared_success": declared, "verified_success": declared and verified, "false_arrival": declared and not verified,
         "reached_without_declaring": (not declared) and verified, "finish_reason": fin.get("reason") if fin else ("killed" if killed else "no_log"),
         "final": final, "start": start_eval, "steps": fin.get("step") if fin else None, "agent_seconds": fin.get("seconds") if fin else None,

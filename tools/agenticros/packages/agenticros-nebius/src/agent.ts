@@ -357,8 +357,8 @@ export class GoalAgent {
     tools?: OpenAI.Chat.Completions.ChatCompletionTool[],
   ): Promise<OpenAI.Chat.Completions.ChatCompletionMessage | undefined> {
     const startedAt = performance.now();
-    // A step decision has a short budget and no retry: when the endpoint hangs (Nemotron
-    // Lightning timed out for hours on 21 October) the deterministic policy takes over at
+    // A step decision has a short budget and no retry: when the endpoint hangs,
+    // the deterministic policy takes over at
     // once instead of after 2 x 60 s. Parsing the request has a longer budget, also without retry.
     const options = tools
       ? { timeout: this.cfg.decisionTimeoutS * 1000, maxRetries: 0 }

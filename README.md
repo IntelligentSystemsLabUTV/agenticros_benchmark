@@ -4,7 +4,7 @@ Code of the paper *Benchmarking VLMs and LLMs as Modules of a ROS 2 Quadruped: F
 
 A Unitree Go2 receives a request such as *"go to the refrigerator"*. An LLM parses it, a VLM finds the target in the camera frames, the LiDAR gives its distance, and a deterministic controller turns each decision into Nav2 motions. The same agent runs in simulation and on the robot.
 
-This repository contains the code, items S1 (ROS 2 workspace), S2 (AgenticROS extension) and S3 (simulation) of the supplementary material. The data sets (S4) and the evaluation scripts (S5) are provided separately.
+This repository contains all the items of the supplementary material: S1 (ROS 2 workspace), S2 (AgenticROS extension), S3 (simulation) and S4 (evaluation scripts). The frames and the logged decisions used in the paper are not released.
 
 ## Layout
 
@@ -17,7 +17,7 @@ This repository contains the code, items S1 (ROS 2 workspace), S2 (AgenticROS ex
 | `src/agenticros` | Link to the ROS 2 packages of AgenticROS (messages, frontier exploration) |
 | `tools/agenticros` | AgenticROS with the model-agnostic agent |
 | `config` | Agent configuration and Nav2 skill |
-| `scripts` | Agent launcher and download of the house models |
+| `scripts/evaluation_scripts_review` | Evaluation scripts, agent launcher and download of the house models |
 
 The agent is in `tools/agenticros/packages/agenticros-nebius/src`:
 
@@ -77,6 +77,28 @@ NEBIUS_POLICY=auto NEBIUS_VISION_MODEL=google/gemma-3-27b-it ./scripts/evaluatio
 To add a vision model, add its profile to `vision.ts` and rebuild with `pnpm build` in `tools/agenticros`. `NEBIUS_VISION_BASE_URL` and the related variables in `.env.example` serve the vision model from a second endpoint.
 
 If a model fails or times out, the agent uses a fallback model for the next calls and logs it. To test one model alone, discard the runs in which the fallback answered.
+
+## Evaluation
+
+The scripts are in `scripts/evaluation_scripts_review`; its [README](scripts/evaluation_scripts_review/README.md) lists them, and the usage is at the top of each file. They read `NEBIUS_API_KEY` from `.env` and write to `results/`, which is not versioned.
+
+| Level | Scripts | Input |
+|---|---|---|
+| Frames (L1) | `vlm_bench.py`, `det_bench.py`, `vlm_ablation.py` | Frames and ground truth in `bench/`, captured in simulation with `capture_go2.py` and `gt3.py` |
+| Requests (L2) | `llm_parse_bench.py` | Requests in `llm_parse_cases.py` |
+| Decisions (L3) | `decision_replay.py` | Agent logs of your own missions with an LLM deciding (configurations named `L-*`) |
+| Missions (L4) | `campaign.py` | A JSON plan with `tasks`, `configs` and `reps`, as in `plans/example.json` |
+
+For example, to score a new LLM on the requests:
+
+```bash
+cd scripts/evaluation_scripts_review
+python3 llm_parse_bench.py probe <model>    # finds the field that switches reasoning off
+python3 llm_parse_bench.py run 3 <model>
+python3 llm_parse_bench.py score
+```
+
+The Python dependencies are `openai`, `python-dotenv`, `httpx`, `numpy`, `pillow` and `opencv-python`; the detectors also need `torch`, `ultralytics`, `rfdetr` and `transformers`. The mission scripts and `capture_go2.py` need the ROS 2 workspace.
 
 ## Real robot
 

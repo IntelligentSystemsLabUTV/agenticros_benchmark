@@ -48,7 +48,7 @@ def img_array(m, dtype, channels):
 
 class Cap(Node):
     def __init__(self):
-        super().__init__("rap_capture")
+        super().__init__("frame_capture")
         self.last = {}
         for topic, typ in ((RGB, Image), (GTD, Image), (LID, Image)):
             self.create_subscription(typ, topic, lambda m, t=topic: self.last.__setitem__(t, (time.monotonic(), m)), qos_profile_sensor_data)

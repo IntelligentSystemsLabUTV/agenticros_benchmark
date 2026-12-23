@@ -16,7 +16,7 @@ from PIL import Image
 
 from vlm_bench import BENCH, COCO_MAP, FRAMES, TARGETS, load_gt, score_box, summarize
 
-_B = os.environ.get("RAP_BENCH", "bench")
+_B = os.environ.get("EVAL_BENCH", "bench")
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results", "det" if _B == "bench" else f"det_{_B}")
 THRESHOLD = 0.35  # NEBIUS_DETECTION_MIN_CONFIDENCE default
 OPEN_VOCAB = ("yoloe", "gdino", "owlv2")

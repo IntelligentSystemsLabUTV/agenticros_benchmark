@@ -12,6 +12,7 @@ log/*
 !/scripts/evaluation_scripts_review/*.sh
 !/scripts/evaluation_scripts_review/*.mjs
 !/scripts/evaluation_scripts_review/README.md
+!/scripts/evaluation_scripts_review/plans/
 
 # AgenticROS local state and secrets
 .agenticros/

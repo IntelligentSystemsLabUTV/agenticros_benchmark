@@ -216,8 +216,7 @@ export class Perception {
     try {
       response = onFallback ? await request(fallback, this.opts.fallbackVision!, 1) : await request(this.opts.visionModel, this.opts.vision, 1);
     } catch (error) {
-      // Kimi-K2.6 answered "529 System is overloaded" twice in a row on 26 October: a description
-      // request ended there. The fallback (an NVIDIA Nemotron VL) serves the next few calls.
+      // The endpoint may be overloaded: the fallback (an NVIDIA Nemotron VL) serves the next few calls.
       if (fallback === null || onFallback) throw error;
       process.stderr.write(
         `[Perception] ${this.opts.visionModel} failed (${error instanceof Error ? error.message : String(error)}): retrying with ${fallback}\n`,

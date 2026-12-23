@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Simulation control for the RA-P campaign, run inside the container:
+# Simulation control for the evaluation scripts:
 #   sim.sh start [launch args...]   zenoh router + headless house sim (waits for the camera)
 #   sim.sh nav                      Nav2 + explore (go2_real_nav.launch.py use_sim_time:=true)
 #   sim.sh stop                     kill sim, Nav2, agent (patterns safe for pkill)
@@ -8,15 +8,11 @@
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 LOG="$HERE/results/sim"
 mkdir -p "$LOG"
-source /opt/dua-venv/bin/activate
-source "$HOME/.ros2.sh" >/dev/null 2>&1
-ros2init >/dev/null 2>&1
-export RMW_IMPLEMENTATION=rmw_zenoh_cpp
-unset ZENOH_CONFIG_OVERRIDE
+source "$HERE/rosenv.sh"
 
 router() {
-  if ! pgrep -f "[z]enohd" >/dev/null && ! pgrep -f "[r]mw_zenohd" >/dev/null; then
-    setsid nohup zenohd -c /etc/zenoh/rmw/DEFAULT_RMW_ZENOH_ROUTER_CONFIG.json5 >"$LOG/zenohd.log" 2>&1 &
+  if ! pgrep -f "[z]enohd" >/dev/null; then
+    setsid nohup ros2 run rmw_zenoh_cpp rmw_zenohd >"$LOG/zenohd.log" 2>&1 &
     sleep 2
   fi
 }
@@ -38,7 +34,7 @@ stop() {
   pkill -INT -f "[g]o2_real_nav.launch.py" 2>/dev/null
   pkill -INT -f "[g]o2_sim.launch.py" 2>/dev/null
   sleep 3
-  for p in "[g]z sim" "[d]ua_component_container" "[q]uadruped_controller" "[r]os_gz_republish" "[c]omponent_container" \
+  for p in "[g]z sim" "[q]uadruped_controller" "[r]os_gz_republish" "[c]omponent_container" \
            "[b]t_navigator" "[c]ontroller_server" "[p]lanner_server" "[b]ehavior_server" "[l]ifecycle_manager" \
            "[s]moother_server" "[v]elocity_smoother" "[c]ollision_monitor" "[e]xplore_node" "[g]round_truth_odom" \
            "[l]idar_camera_depth" "[l]idar_obstacle_scan" "[l]idar_nav_cloud" "[r]obot_state_publisher" "[p]arameter_bridge" \

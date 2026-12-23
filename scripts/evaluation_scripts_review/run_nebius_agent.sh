@@ -41,7 +41,7 @@ if [[ "${target}" != "real" && "${target}" != "sim" ]]; then
   exit 2
 fi
 
-# Overrides ros2init's rmw_fastrtps_cpp: the Go2Robot nodes only talk over zenoh.
+# The robot nodes only talk over zenoh.
 export RMW_IMPLEMENTATION=rmw_zenoh_cpp
 # GO2_AGENTICROS_CONFIG overrides the config (e.g. config/agenticros.local.json).
 export AGENTICROS_CONFIG_PATH="${GO2_AGENTICROS_CONFIG:-${workspace_dir}/config/agenticros.rootnav2.json}"

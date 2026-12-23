@@ -1,4 +1,4 @@
-"""Mesh helpers copied from archive/vision_eval_backup/gt2.py (COLLADA parsing, world objects)."""
+"""Mesh helpers (COLLADA parsing, world objects)."""
 import glob
 import math
 import os

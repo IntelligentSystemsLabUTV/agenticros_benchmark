@@ -3,12 +3,15 @@
   python3 decision_replay.py collect <max>          contexts from results/closed_loop/runs/L-*/agent.jsonl -> bench/decisions.jsonl
   python3 decision_replay.py collect_real           every decision logged on the real Go2 (real/closed_loop/*/agent.jsonl)
                                                     -> bench/decisions_real.jsonl
-  RAP_REPLAY=real python3 decision_replay.py run|score   same, on the real contexts -> results/decision_replay_real.jsonl
+  EVAL_REPLAY=real python3 decision_replay.py run|score   same, on the real contexts -> results/decision_replay_real.jsonl
   python3 decision_replay.py run <rep> <model>...   same system prompt and tools as agent.ts -> results/decision_replay.jsonl
   python3 decision_replay.py score
 Each proposal is validated by the agent's planIntent (replay_plan.mjs on dist/policy.js) with the logged
-controller state; agreement is measured against the deterministic policy's intent in the same state.
+controller state (accepted), and scored against the correct calls of its context (correct), set by five
+rules on what the LLM sees (correct_calls). The rules do not encode the controller; score also prints how
+often the deterministic policy agrees with them.
 """
+import collections
 import glob
 import hashlib
 import json
@@ -23,7 +26,7 @@ from nebius_common import HERE, chat, client
 
 RUNS = os.path.join(HERE, "results", "closed_loop", "runs")
 REAL_RUNS = os.path.join(HERE, "real", "closed_loop")
-REAL = os.environ.get("RAP_REPLAY") == "real"
+REAL = os.environ.get("EVAL_REPLAY") == "real"
 CTX = os.path.join(HERE, "bench", "decisions_real.jsonl" if REAL else "decisions.jsonl")
 OUT = os.path.join(HERE, "results", "decision_replay_real.jsonl" if REAL else "decision_replay.jsonl")
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
@@ -61,7 +64,6 @@ def collect(maximum):
     with open(CTX, "w") as f:
         for it in picked:
             f.write(json.dumps(it) + "\n")
-    import collections
     print(len(items), "unique contexts;", len(picked), "picked", collections.Counter(i["replay"]["autopilot"]["kind"] for i in picked))
 
 
@@ -80,7 +82,6 @@ def collect_real():
     with open(out, "w") as f:
         for it in items:
             f.write(json.dumps(it) + "\n")
-    import collections
     print(len(items), "real contexts", collections.Counter(i["replay"]["autopilot"]["kind"] for i in items))
 
 
@@ -108,6 +109,26 @@ def to_intent(call):
     if n == "finish":
         return {"kind": "finish", "success": a.get("success") is True, "message": str(a.get("message", ""))}
     return None
+
+
+def correct_calls(context):
+    """Rule and correct calls for a logged context (the JSON the LLM reads), as (kind, success) pairs."""
+    c = json.loads(context)
+    target = (c.get("observation") or {}).get("target") or {}
+    done, maximum = (int(x) for x in c["explorations"].split(" of "))
+    if c["goal_reached"]:
+        return "R1", {("finish", True)}
+    if target.get("visible"):
+        return "R2", {("approach_target", None), ("face_target", None)}
+    if c["searched_deg"] < 360 and not c["exploring"]:
+        return "R3", {("search", None)}  # either direction
+    if c["exploring"] or done < maximum:
+        return "R4", {("explore", None)}
+    return "R5", {("finish", False)}
+
+
+def is_correct(intent, correct):
+    return intent is not None and (intent["kind"], intent.get("success") if intent["kind"] == "finish" else None) in correct
 
 
 def validate(items):
@@ -162,6 +183,10 @@ def run(rep, models):
 def score():
     import statistics as st
     recs = [json.loads(l) for l in open(OUT)]
+    ctx = [json.loads(l) for l in open(CTX)]
+    labels = {it["id"]: correct_calls(it["context"]) for it in ctx}
+    print("contexts per rule:", dict(sorted(collections.Counter(labels[it["id"]][0] for it in ctx).items())),
+          "| deterministic policy correct:", sum(is_correct(it["replay"]["autopilot"], labels[it["id"]][1]) for it in ctx), "of", len(ctx))
     by = {}
     for r in recs:
         by.setdefault(r["model"], []).append(r)
@@ -171,9 +196,9 @@ def score():
         p90 = lat[int(0.9 * (len(lat) - 1))] if lat else float("nan")
         n = len(l)
         rows.append((sum(r["accepted"] for r in l) / n, m, n, sum(r["ok"] for r in l) / n, sum(r["valid_call"] for r in l) / n,
-                     sum(r["agrees"] for r in l) / n, st.median(lat) if lat else float("nan"), p90, sum(1 for r in l if r["latency"] > 10) / n))
-    for acc, m, n, ok, valid, agree, med, p90, slow in sorted(rows, reverse=True):
-        print(f"{m:40s} n={n:4d} ok={ok:.2f} valid_call={valid:.2f} accepted={acc:.2f} agrees_policy={agree:.2f} lat={med:.2f}/{p90:.2f} >10s={slow:.2f}")
+                     sum(is_correct(r["intent"], labels[r["id"]][1]) for r in l) / n, st.median(lat) if lat else float("nan"), p90, sum(1 for r in l if r["latency"] > 10) / n))
+    for acc, m, n, ok, valid, corr, med, p90, slow in sorted(rows, reverse=True):
+        print(f"{m:40s} n={n:4d} ok={ok:.2f} valid_call={valid:.2f} correct={corr:.2f} accepted={acc:.2f} lat={med:.2f}/{p90:.2f} >10s={slow:.2f}")
 
 
 if __name__ == "__main__":

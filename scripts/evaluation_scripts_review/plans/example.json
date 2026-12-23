@@ -1,0 +1,79 @@
+{
+  "reps": 3,
+  "tasks": [
+    {
+      "name": "fridge",
+      "request": "go near the refrigerator",
+      "category": "refrigerator",
+      "start": [
+        0.0,
+        1.5,
+        0.0
+      ]
+    },
+    {
+      "name": "chair",
+      "request": "go near the chair",
+      "category": "chair",
+      "start": [
+        0.0,
+        1.5,
+        0.0
+      ]
+    },
+    {
+      "name": "trash_can",
+      "request": "go near the trash can",
+      "category": "trash can",
+      "start": [
+        0.0,
+        1.5,
+        0.0
+      ]
+    },
+    {
+      "name": "tv",
+      "request": "go near the television",
+      "category": "television",
+      "start": [
+        0.0,
+        1.5,
+        0.0
+      ]
+    },
+    {
+      "name": "bed",
+      "request": "go near the bed",
+      "category": "bed",
+      "start": [
+        0.0,
+        1.5,
+        0.0
+      ]
+    }
+  ],
+  "configs": [
+    {
+      "name": "V-inkling",
+      "env": {
+        "NEBIUS_POLICY": "auto",
+        "NEBIUS_VISION_MODEL": "thinkingmachines/Inkling-2-Small",
+        "NEBIUS_REASONING_MODEL": "nvidia/Nemotron-3_5-Lightning"
+      }
+    },
+    {
+      "name": "L-lightning",
+      "tasks": [
+        "fridge",
+        "chair",
+        "tv",
+        "bed"
+      ],
+      "env": {
+        "NEBIUS_POLICY": "llm",
+        "NEBIUS_VISION_MODEL": "thinkingmachines/Inkling-2-Small",
+        "NEBIUS_REASONING_MODEL": "nvidia/Nemotron-3_5-Lightning"
+      }
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-"""Shared helpers for the RA-P benchmarks: Nebius client, the agent's exact prompts and parsers.
+"""Shared helpers for the benchmarks: Nebius client, the agent's exact prompts and parsers.
 
 The prompts and parsers mirror tools/agenticros/packages/agenticros-nebius/src/{perception,vision}.ts
 so that offline results transfer to the running agent. Never prints the API key.
@@ -26,7 +26,7 @@ def client(timeout=60.0):
 
 
 # Provider fields that switch reasoning off (or to its minimum) per model, chosen with
-# probe_thinking.py on 2026-11-18 (results/thinking_probe.jsonl): the setting with zero
+# a probe of these fields on 2026-11-18: the setting with zero
 # reasoning tokens and the lowest latency; muse-spark-open and GLM-5.3-Flash cannot reason
 # less than "low"; gemma-3 does not reason.
 NO_THINK = {
