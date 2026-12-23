@@ -3,8 +3,15 @@ build/*
 install/*
 log/*
 
-# Gazebo models downloaded by scripts/fetch_house_world.sh
+# Gazebo models downloaded by scripts/evaluation_scripts_review/fetch_house_world.sh
 /config/gazebo/
+
+# Evaluation folder: only the scripts are versioned (results, data and weights stay local)
+/scripts/evaluation_scripts_review/*
+!/scripts/evaluation_scripts_review/*.py
+!/scripts/evaluation_scripts_review/*.sh
+!/scripts/evaluation_scripts_review/*.mjs
+!/scripts/evaluation_scripts_review/README.md
 
 # AgenticROS local state and secrets
 .agenticros/

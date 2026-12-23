@@ -12,7 +12,7 @@ set -euo pipefail
 repo_url="https://github.com/pantelis/turtlebot-maze.git"
 repo_rev="${HOUSE_WORLD_REV:-d306a5c94a359b595c76800e7b8766fa9e2503b0}"
 
-workspace_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+workspace_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 dest_dir="${1:-${workspace_dir}/config/gazebo/house}"
 
 tmp_dir="$(mktemp -d)"

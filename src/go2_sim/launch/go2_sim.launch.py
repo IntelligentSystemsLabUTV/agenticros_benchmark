@@ -368,7 +368,7 @@ def launch_setup(context):
         output='screen'))
 
     # The map frame below starts here: places saved by the agent in a previous run
-    # (scripts/run_nebius_agent.sh, logs/places_session.json) no longer hold.
+    # (scripts/evaluation_scripts_review/run_nebius_agent.sh, logs/places_session.json) no longer hold.
     places = Path(get_package_share_directory(PACKAGE)).parents[3] / 'logs' / 'places_session.json'
     if places.exists():
         places.unlink()

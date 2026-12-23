@@ -44,7 +44,7 @@ This repository is a ROS 2 workspace. Clone it and build:
 ```bash
 git clone <this repository> ~/workspace && cd ~/workspace
 ./bin/setup_agenticros.sh         # builds the ROS 2 workspace and AgenticROS
-./scripts/fetch_house_world.sh    # simulation only: house models (about 105 MB)
+./scripts/evaluation_scripts_review/fetch_house_world.sh    # simulation only: house models (about 105 MB)
 cp .env.example .env              # then set NEBIUS_API_KEY
 ```
 
@@ -63,7 +63,7 @@ RMW_IMPLEMENTATION=rmw_zenoh_cpp ros2 launch go2_sim go2_sim.launch.py world:=ho
 RMW_IMPLEMENTATION=rmw_zenoh_cpp ros2 launch go2_real go2_real_nav.launch.py use_sim_time:=true
 
 # 4. agent, one request per run
-./scripts/run_nebius_agent.sh "go to the refrigerator"
+./scripts/evaluation_scripts_review/run_nebius_agent.sh "go to the refrigerator"
 ```
 
 ## Models
@@ -71,7 +71,7 @@ RMW_IMPLEMENTATION=rmw_zenoh_cpp ros2 launch go2_real go2_real_nav.launch.py use
 Models are chosen in `.env` or per run. `NEBIUS_POLICY=auto` leaves the decisions to the controller, so the LLM only parses the request; `NEBIUS_POLICY=llm` (default) lets the LLM decide each step.
 
 ```bash
-NEBIUS_POLICY=auto NEBIUS_VISION_MODEL=google/gemma-3-27b-it ./scripts/run_nebius_agent.sh "go to the chair"
+NEBIUS_POLICY=auto NEBIUS_VISION_MODEL=google/gemma-3-27b-it ./scripts/evaluation_scripts_review/run_nebius_agent.sh "go to the chair"
 ```
 
 To add a vision model, add its profile to `vision.ts` and rebuild with `pnpm build` in `tools/agenticros`. `NEBIUS_VISION_BASE_URL` and the related variables in `.env.example` serve the vision model from a second endpoint.
@@ -90,7 +90,7 @@ ros2 launch go2_real go2_real.launch.py
 ros2 launch go2_real go2_real_nav.launch.py
 
 # Jetson: agent
-GO2_TARGET=real ./scripts/run_nebius_agent.sh "find the backpack"
+GO2_TARGET=real ./scripts/evaluation_scripts_review/run_nebius_agent.sh "find the backpack"
 ```
 
 ## Tests

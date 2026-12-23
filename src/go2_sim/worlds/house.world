@@ -5,7 +5,7 @@
   Models and layout: aws-robotics/aws-robomaker-small-house-world (MIT-0),
   Gazebo Harmonic port from pantelis/turtlebot-maze
   (tb_worlds/worlds/house_world.sdf.xacro @ d306a5c).
-  The models are not tracked: fetch them with scripts/fetch_house_world.sh.
+  The models are not tracked: fetch them with scripts/evaluation_scripts_review/fetch_house_world.sh.
 
   Changes from the TurtleBot version: xacro removed, 1 ms step and bullet
   collision detector (required by the CHAMP gait), and every model is an <include>

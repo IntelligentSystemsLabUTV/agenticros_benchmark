@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-workspace_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+workspace_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 agenticros_dir="${workspace_dir}/tools/agenticros"
 
 # Read .env as literal KEY=VALUE pairs (never executed as shell code). Like

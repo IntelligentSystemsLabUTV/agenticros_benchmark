@@ -14,4 +14,4 @@ house:
   world: worlds/house.world
   resource_paths: [house/models]
   spawn: {x: 0.0, y: 1.5, z: 0.30, yaw: 0.0}
-  setup: run scripts/fetch_house_world.sh
+  setup: run scripts/evaluation_scripts_review/fetch_house_world.sh
